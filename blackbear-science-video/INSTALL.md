@@ -1,4 +1,6 @@
-# BlackBear Science Video Skill V1.3 — install/use
+# BlackBear Science Video Skill V1.4 — install/use
+
+V1.4 的安裝路徑與 V1.3 相同，資料夾名稱仍是 `blackbear-science-video`。自然教室長片請加 `--channel blackbear-science`（1920×1080、990000 ms）。下面的 V1.3 安裝說明仍然適用。
 
 ## ChatGPT / Codex
 A Skill is a directory containing `SKILL.md`; optional `scripts/`, `references/`, `templates/`. In ChatGPT desktop / Codex supporting standalone Skills, import or place the folder as directed by that client, then select `blackbear-science-video`. To call via ChatGPT mobile or web where standalone skills are not exposed, use a supported Plugin or reuse the Skill files in the chat/project; a ZIP attached to a conversation does **not** by itself install or activate a Skill.

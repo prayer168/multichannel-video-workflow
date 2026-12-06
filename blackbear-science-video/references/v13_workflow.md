@@ -1,4 +1,26 @@
-# BlackBear V1.3 workflow and gate contract
+# BlackBear V1.4 workflow and gate contract
+
+## V1.4 修訂重簽（建議 #15）
+
+階段簽核後，前製檔的雜湊被記住。改了 brief、腳本、風格、分鏡、事實審查或交接說明，交接檢查會以 `PHASE_EVIDENCE_DRIFT` 擋住。這是故意的。
+
+重簽單一階段，不要另開專案：
+
+```bash
+python scripts/workflow_v13.py revise PROJECT --stage B --evidence script/script.md --reason "修正一處數字" --reviewer "黑熊老師"
+```
+
+紀錄寫進 `workflow_state.json` 的 `audit_log`，並附加到 `state/revisions.jsonl`。內容含修訂原因、審查者、修改前雜湊、修改後雜湊。後續已完成階段改為 `NEEDS_RECHECK`，交接在重檢完成前維持 BLOCKED。`complete` 不能拿來覆蓋已簽核的階段。
+
+`original/` 仍由 `reports/original_sha256.txt` 鎖住。檢查點還原不會刪除 `state/revisions.jsonl`；若還原後的狀態與紀錄不一致，檢查會擋住。
+
+## V1.4 警告（不升為 BLOCKER）
+
+`audit_v13.py --gate handoff` 對一般專案另報這些 WARNING：旁白空白、單鏡超過 8 秒、語速不在 270–310 字／分、總字數與 290 字／分的估算偏差超過 10%、`chapter` 空白或長片章節過少。舊專案沒有新欄位時不因缺欄被擋。
+
+`init --channel blackbear-science` 預設 1920×1080、990000 毫秒，並寫 `script/chapter_outline.md`。科學與幽默比例讀 `profiles/blackbear-science.md`。
+
+# V1.3 contract（以下保留）
 
 ## Minimal stage evidence
 - A: `research/brief.md` plus `research/sources.csv` / `research/claims.csv`

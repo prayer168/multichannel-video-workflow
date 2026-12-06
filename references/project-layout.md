@@ -21,6 +21,7 @@
 │  └─ 製作後/（含 臉書宣傳/）
 │     ├─ 主影片名稱_正式版_YYYYMMDD_HHMMSS.mp4
 │     ├─ 上架文案.txt
+│     ├─ 02_成效與復盤.md（範本：references/templates/02_成效與復盤.md；沒有 Studio CSV 或授權 Analytics 就維持待補）
 │     ├─ 最終逐字稿.txt
 │     ├─ 縮圖.jpg（核定稿）
 │     ├─ 縮圖候選/

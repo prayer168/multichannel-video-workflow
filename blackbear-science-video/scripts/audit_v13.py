@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V1.3 scope-explicit gate audit: generalized projects + Nemo V1.2 legacy adapter.
+"""V1.4 scope-explicit gate audit: generalized projects + Nemo V1.2 legacy adapter.
 Structural checks are not expert signoff or proof of external Claude/Codex execution.
 """
 from pathlib import Path
@@ -10,6 +10,18 @@ def read_csv(p):
  if not p.is_file():return None
  with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def ids(s):return [x.strip() for x in (s or '').split(';') if x.strip()]
+def spoken_chars(text):
+ n=0
+ for ch in text or '':
+  o=ord(ch)
+  if 0x4E00<=o<=0x9FFF or ch.isalnum():n+=1
+ return n
+def load_jsonl(path):
+ if not path.is_file():return None
+ rows=[]
+ for line in path.read_text(encoding='utf-8').splitlines():
+  if line.strip():rows.append(json.loads(line))
+ return rows
 def audit(project,gate='handoff'):
  project=Path(project);blocks=[];warns=[];stats={};
  def issue(level,code,detail,shot_id=''):(blocks if level=='BLOCKER' else warns).append({'code':code,'message':detail,'shot_id':shot_id})
@@ -26,9 +38,59 @@ def audit(project,gate='handoff'):
   rel=entry.get('path','')
   try:
    p=project/rel
-   if not p.is_file() or sha(p)!=entry.get('sha256'):
+   if not rel or not p.is_file() or sha(p)!=entry.get('sha256'):
     issue('BLOCKER','PHASE_EVIDENCE_DRIFT',f'{stage}: {rel} differs from approved checkpoint')
+   for arel,want in (entry.get('artifact_hashes') or {}).items():
+    if arel==rel:continue
+    ap=project/arel
+    if not ap.is_file() or sha(ap)!=want:
+     issue('BLOCKER','PHASE_EVIDENCE_DRIFT',f'{stage}: {arel} differs from approved checkpoint')
   except (OSError,ValueError):issue('BLOCKER','PHASE_EVIDENCE_INVALID',f'{stage}: {rel}')
+ log=state.get('audit_log')
+ disk=None
+ try:disk=load_jsonl(project/'state'/'revisions.jsonl')
+ except (OSError,ValueError,json.JSONDecodeError):issue('BLOCKER','REVISION_LOG_MISMATCH','state/revisions.jsonl 無法解析')
+ if log is not None or disk:
+  def norm(rows):return [json.dumps(r,ensure_ascii=False,sort_keys=True) for r in (rows or [])]
+  if norm(log)!=norm(disk):issue('BLOCKER','REVISION_LOG_MISMATCH','workflow_state 的 audit_log 與 state/revisions.jsonl 不一致')
+  grouped={}
+  for rec in log or []:grouped.setdefault(rec.get('stage'),[]).append(rec)
+  for stage,recs in grouped.items():
+   entry=(state.get('phase_evidence') or {}).get(stage) or {}
+   prev=None
+   latest_artifacts=None
+   for rec in recs:
+    kind=rec.get('type')
+    if kind=='sign':
+     if not rec.get('sha256'):
+      issue('BLOCKER','REVISION_TRAIL_MISSING',stage);break
+     if entry.get('initial_sha256') and entry.get('initial_sha256')!=rec.get('sha256'):
+      issue('BLOCKER','REVISION_CHAIN_BROKEN',stage+' 初始雜湊與簽核紀錄不符');break
+     prev=rec.get('sha256')
+     if 'artifact_hashes' in rec:latest_artifacts=rec.get('artifact_hashes') or {}
+    elif kind=='revise':
+     if not str(rec.get('reason') or '').strip() or not str(rec.get('reviewer') or '').strip() or not rec.get('before_sha256') or not rec.get('after_sha256'):
+      issue('BLOCKER','REVISION_TRAIL_MISSING',stage+' 修訂紀錄缺少原因、審查者或雜湊');break
+     if prev is None:
+      if entry.get('initial_sha256') and entry.get('initial_sha256')!=rec.get('before_sha256'):
+       issue('BLOCKER','REVISION_CHAIN_BROKEN',stage);break
+      prev=rec.get('before_sha256')
+     if rec.get('before_sha256')!=prev:
+      issue('BLOCKER','REVISION_CHAIN_BROKEN',stage+' 修訂前後雜湊接不起來');break
+     prev=rec.get('after_sha256')
+     if 'artifacts_after' in rec:latest_artifacts=rec.get('artifacts_after') or {}
+    else:
+     issue('BLOCKER','REVISION_LOG_MISMATCH',stage+' 未知的稽核紀錄類型');break
+   if prev is not None and entry.get('sha256') and entry.get('sha256')!=prev:
+    issue('BLOCKER','REVISION_CHAIN_BROKEN',stage+' 目前簽核雜湊與稽核紀錄不符')
+   if latest_artifacts is not None and (entry.get('artifact_hashes') or {})!=latest_artifacts:
+    issue('BLOCKER','REVISION_CHAIN_BROKEN',stage+' 檔案雜湊與稽核紀錄不符')
+ for stage,st in state.get('phase_status',{}).items():
+  if st=='NEEDS_RECHECK':issue('BLOCKER','STAGE_NEEDS_RECHECK',stage+' 上游修訂後需要重檢')
+ ts=m.get('timing_source') if isinstance(m,dict) else None
+ if ts not in (None,'planned','tts_actual'):issue('WARNING','TIMING_SOURCE_UNKNOWN',str(ts))
+ if ts=='tts_actual' and not (project/'reports'/'timing_recalc.json').is_file():
+  issue('WARNING','TIMING_RECORD_MISSING','timing_source 為 tts_actual，但沒有 reports/timing_recalc.json')
  if state.get('official_agent_e2e_verified') is True and not (project/'reports/agent_execution_evidence.json').exists():
   issue('BLOCKER','AGENT_VERIFIED_WITHOUT_PROOF','Do not claim external agent executed without logs')
  if not isinstance(m.get('target_duration_ms'),int) or m.get('target_duration_ms',0)<=0:issue('BLOCKER','DURATION_INVALID','target_duration_ms positive integer')
@@ -62,6 +124,7 @@ def audit(project,gate='handoff'):
    if any(not x for x in vs) or len(set(vs))!=len(vs):issue('BLOCKER','DUPLICATE_OR_EMPTY_ID',label)
   if not shots:issue('BLOCKER','SHOTS_MISSING','At least one shot required for handoff')
   if not sources:issue('BLOCKER','SOURCE_REGISTER_EMPTY','No scientific sources')
+  if shots and 'chapter' not in shots[0]:issue('WARNING','CHAPTER_FIELD_INSUFFICIENT','shots.csv 沒有 chapter 欄')
   prev_end=0;missing_prompt=missing_asset=claims_pending=rights_pending=0;bad_evidence=0
   for r in shots:
    shotid=r.get('shot_id','')
@@ -71,6 +134,11 @@ def audit(project,gate='handoff'):
     prev_end=end
    except (ValueError,TypeError):issue('BLOCKER','SHOT_TIME_NOT_INTEGER','Expected milliseconds',shotid)
    if not r.get('visual_description','').strip() or not r.get('visual_type','').strip():issue('BLOCKER','SHOT_VISUAL_BLANK','No visual',shotid)
+   if 'narration' in r and not str(r.get('narration') or '').strip():issue('WARNING','NARRATION_BLANK','旁白是空白',shotid)
+   if 'chapter' in r and not str(r.get('chapter') or '').strip():issue('WARNING','CHAPTER_FIELD_INSUFFICIENT','chapter 空白',shotid)
+   try:
+    if int(r.get('duration_ms'))>8000:issue('WARNING','SHOT_LONGER_THAN_8S','單鏡超過 8 秒',shotid)
+   except (TypeError,ValueError):pass
    if not r.get('prompt_zh','').strip() or not r.get('prompt_en','').strip():missing_prompt+=1
    claim_refs=ids(r.get('claim_ids',''));source_refs=ids(r.get('source_ids',''));asset_refs=ids(r.get('asset_ids',''))
    for cid in claim_refs:
@@ -106,6 +174,29 @@ def audit(project,gate='handoff'):
    elif f.get('status') not in ('APPROVED','VERIFIED'):claims_pending+=1
    elif not f.get('reviewer') or not f.get('review_date') or not f.get('evidence_note'):
     issue('BLOCKER','FALSE_SCIENCE_APPROVAL','Claim signed without reviewer/evidence',shotid)
+  chars=sum(spoken_chars(r.get('narration')) for r in shots if 'narration' in r)
+  if chars and prev_end>0:
+   minutes=prev_end/60000
+   pace=chars/minutes
+   if pace<270 or pace>310:issue('WARNING','NARRATION_PACE','旁白語速 '+str(round(pace))+' 字／分，超出 270–310')
+   expected=minutes*290
+   if expected and abs(chars-expected)/expected>0.10:issue('WARNING','NARRATION_CHAR_DEVIATION','總字數與以 290 字／分估算的時長偏差超過 10%（'+str(chars)+' 字）')
+  if shots and isinstance(m.get('target_duration_ms'),int) and m.get('target_duration_ms')>=900000 and 'chapter' in shots[0]:
+   distinct={str(r.get('chapter') or '').strip() for r in shots if str(r.get('chapter') or '').strip()}
+   if len(distinct)<3:issue('WARNING','CHAPTER_FIELD_INSUFFICIENT','15 分鐘以上的長片，有填內容的 chapter 少於 3 個')
+  auto_reviewer='自動預審（分級規則 v1，使用者授權）'
+  for right in rights:
+   tier=str(right.get('tier') or '').strip() if 'tier' in right else ''
+   reviewer=str(right.get('reviewer') or '').strip()
+   if 'tier' in right and tier and tier not in ('T0','T1','T2'):issue('WARNING','RIGHTS_TIER_UNKNOWN',tier)
+   if reviewer==auto_reviewer and tier=='T2':issue('WARNING','T2_AUTO_REVIEWER',right.get('asset_id',''))
+  hints=('IPCC','中等信心','高信心','低信心','非常可能','信心等級')
+  if claims and 'confidence_wording' in claims[0]:
+   for claim in claims:
+    wording=str(claim.get('confidence_wording') or '').strip()
+    text=str(claim.get('claim_text') or '')
+    if any(hint in text for hint in hints) and not wording:issue('WARNING','CONFIDENCE_WORDING_MISSING',claim.get('claim_id',''))
+    if wording and wording not in text:issue('WARNING','CONFIDENCE_DIRECTION_DROPPED',claim.get('claim_id',''))
   if shots and prev_end!=m.get('target_duration_ms'):issue('BLOCKER','TOTAL_DURATION_MISMATCH',f'{prev_end}!={m.get("target_duration_ms")}')
   if missing_prompt:issue('BLOCKER','PROMPTS_MISSING',f'{missing_prompt} shots missing bilingual prompt')
   if claims_pending:issue('WARNING','SCIENCE_PENDING',f'{claims_pending} review links are not approved')

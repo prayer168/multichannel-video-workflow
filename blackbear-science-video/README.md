@@ -1,4 +1,6 @@
-# BlackBear Science Video Skill V1.3.0
+# BlackBear Science Video Skill V1.4.0
+
+V1.4（2026-12-06）依黑熊老師同意的長片計畫更新：長片節拍必讀、修訂重簽、警告級旁白檢查、1080p 頻道預設。V1.3 的前製範圍與「未實測 Claude Code／Codex、D／E 不自動通過」仍然有效。詳見 `CHANGELOG.md` 與 `V13_TEST_REPORT.md`（該報告是 V1.3 的測試紀錄，沒有改寫）。
 
 **Release scope:** stable science documentary **preproduction A–C3 + offline technical POC**. Claude Code/Codex external CLI execution and published video D/E approval remain unverified/blocked. See `V13_TEST_REPORT.md`.
 
@@ -14,7 +16,7 @@
 ## Quick start
 
 ```bash
-python scripts/workflow_v13.py init ./new_project --slug new_project --title "你的科普主題" --duration-ms 1080000
+python scripts/workflow_v13.py init ./new_project --slug new_project --title "你的科普主題" --channel blackbear-science
 python scripts/workflow_v13.py status ./new_project
 python scripts/audit_v13.py ./new_project --gate handoff
 ```

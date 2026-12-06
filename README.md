@@ -3,7 +3,15 @@
 > 以案例式、生活化和可跟做的教學結構，規劃與製作「黑熊老師的自然教室」或「AI 觀測站（AI Watch）」影片。使用獨立的頻道設定檔管理受眾、選題、查證、語氣與品牌影音。
 > A channel-aware YouTube production skill for Black Bear Teacher's Nature Classroom and AI Watch.
 
-**Version:** 2.44.0（2026-11-26）
+**Version:** 2.45.0（2026-12-06）
+
+## 2.45.0：長片節拍、固定元素與修訂重簽
+
+黑熊老師同意依標竿長片計畫修改技能。自然教室 15–18 分鐘長片改讀 `references/longform-beat-sheet.md`。長片的開場招呼放在三拍之後，不放第一句；「考考你」改為建議；「黑熊觀察任務」在片尾口說並寫進說明欄；固定結語保留。這四項不套用在 Shorts。
+
+成效復盤用 `references/templates/02_成效與復盤.md`。數字只來自 YouTube Studio 匯出的 CSV，或黑熊老師授權的唯讀 YouTube Analytics。沒有填基準數字。尼莫點與洋流的復盤是待辦。
+
+子技能 BlackBear Science Video 升為 V1.4.0。旁白與鏡長的新檢查只做警告。已簽核的前製階段可用 `revise` 重簽單一階段，留下原因、審查者與修改前後的雜湊，後續階段會標成需要重檢。
 
 ## 2.44.0：Claude Code 製片、Codex 上架生圖
 
@@ -332,7 +340,7 @@ multichannel-video-workflow/
 ├── SKILL.md                 技能主檔（工作流程 + 核心規則）
 ├── video-editing-workflow/SKILL.md  獨立剪輯技能（與企劃技能共用交接契約）
 ├── youtube-thumbnail-strategist/   成片後縮圖、Shorts 封面與 Facebook 分享圖子技能（Codex × Images 2.6）
-├── blackbear-science-video/         科普紀錄片前製子技能 V1.3：A→C3 證據關卡、檢查點還原、交接 ZIP 校驗、技術煙霧片
+├── blackbear-science-video/         科普紀錄片前製子技能 V1.4：A→C3 證據關卡、修訂重簽、檢查點還原、交接 ZIP 校驗、技術煙霧片
 ├── motion-explainer-workflow/       動態圖文子技能（目前 0.6.0）：SKILL.md、scripts/preflight.py、scripts/setup_windows.bat；references／template 依建置順序補上
 ├── README.md                本檔
 ├── CHANGELOG.md             版本紀錄（Keep a Changelog 格式）
@@ -454,10 +462,13 @@ git clone https://github.com/prayer168/multichannel-video-workflow.git ~/.claude
 
 ## 最近更新
 
+- **2.45.0（2026-12-06）**：自然教室長片節拍表、固定元素裁定、成效復盤範本；子技能 V1.4 可修訂重簽，新檢查只做警告。
 - **2.44.0（2026-11-26）**：調整製片與上架分工，Claude Code 不生圖；Codex 上架時負責圖片。
 
 | 版本 | 日期 | 重點 |
 |------|------|------|
+| 2.45.0 | 2026-12-06 | 長片節拍表、固定元素與成效復盤範本；BlackBear Science Video V1.4 修訂重簽（警告級檢查不擋舊專案） |
+| 2.44.0 | 2026-11-26 | Claude Code 交付成片與文案、不生圖；Codex 上架時負責縮圖、Shorts 封面與分享圖 |
 | 2.40.0 | 2026-11-25 | 真實底圖＋程式動態層分工：底圖用真實地圖或可商用圖片，Claude Code 只畫動態元件（real-base-motion-layers.md） |
 | 2.39.0 | 2026-11-24 | 自然教室右下角改放核定小熊掌，不疊黑熊老師講課角色（fixed-settings.md 第四節） |
 | 2.38.0 | 2026-11-24 | 本機動態試片、畫面細修、局部重渲染與 Claude Code／Codex 交接 |
