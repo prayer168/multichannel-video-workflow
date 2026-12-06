@@ -1,4 +1,4 @@
-# BlackBear Science Video Skill V1.3 — install/use
+# BlackBear Science Video Skill V1.4 — install/use
 
 ## ChatGPT / Codex
 A Skill is a directory containing `SKILL.md`; optional `scripts/`, `references/`, `templates/`. In ChatGPT desktop / Codex supporting standalone Skills, import or place the folder as directed by that client, then select `blackbear-science-video`. To call via ChatGPT mobile or web where standalone skills are not exposed, use a supported Plugin or reuse the Skill files in the chat/project; a ZIP attached to a conversation does **not** by itself install or activate a Skill.
@@ -11,9 +11,11 @@ Place extracted directory at `<repository>/.claude/skills/blackbear-science-vide
 ## Example new project
 
 ```bash
-python scripts/workflow_v13.py init ./sky_explainer --slug sky_explainer --title "天空為什麼是藍色？" --duration-ms 20000
+python scripts/workflow_v13.py init ./sky_explainer --slug sky_explainer --title "天空為什麼是藍色？" --channel blackbear-science
 python scripts/workflow_v13.py status ./sky_explainer
 ```
+
+不帶 `--channel` 時仍是 20 秒、3840×2160 的通用試跑。長片重簽用 `revise`，見 `references/v13_workflow.md`。
 
 Complete A,B,C1,C2,C2_5,C3 only after creating their evidence files; check `references/v13_workflow.md` for mapping. Export with `python scripts/workflow_v13.py pack ./sky_explainer --out ./sky_explainer_c3.zip` and verify with `python scripts/verify_zip_v13.py ./sky_explainer_c3.zip`.
 

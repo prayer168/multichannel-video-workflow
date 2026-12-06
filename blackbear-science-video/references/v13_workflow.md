@@ -1,4 +1,17 @@
-# BlackBear V1.3 workflow and gate contract
+# BlackBear V1.4 workflow and gate contract
+
+V1.4 在 V1.3 的關卡上加三件事：長片節拍改由倉庫的 `references/longform-beat-sheet.md` 管；旁白空白、單鏡超過 8 秒、語速、章節與信心用語只作 WARNING；已簽核的階段用 `revise` 重簽，不另開新專案。
+
+## 修訂重簽
+`complete` 之後若改了該階段的前製檔，交接會因雜湊不符擋下。不要另開 r2、r3。改用：
+
+```bash
+python scripts/workflow_v13.py revise PROJECT --stage B --evidence script/script.md --reason "修正一個數字" --reviewer "黑熊老師"
+```
+
+指令會留下修訂原因、審查者、修改前與修改後的雜湊，寫進 `state/phase_revisions.jsonl`，並只追加、不覆寫舊紀錄。內容有改的話，後面已簽核的階段改成 `NEEDS_RECHECK`。那些階段要依序重簽；內容沒改就在原因寫明「下游重檢，內容未改」。只改檔、不重簽，仍然擋下。
+
+自然教室長片用 `init --channel blackbear-science`（1080p、990000 ms、比例讀頻道設定檔）。不帶 `--channel` 時仍是 20 秒、3840×2160，給舊的通用範例。
 
 ## Minimal stage evidence
 - A: `research/brief.md` plus `research/sources.csv` / `research/claims.csv`

@@ -1,6 +1,11 @@
-# BlackBear Science Video Skill V1.3.0
+# BlackBear Science Video Skill V1.4.0
 
 **Release scope:** stable science documentary **preproduction A–C3 + offline technical POC**. Claude Code/Codex external CLI execution and published video D/E approval remain unverified/blocked. See `V13_TEST_REPORT.md`.
+
+## V1.4
+- `init --channel blackbear-science`：1080p、16:30，比例讀頻道設定檔。
+- `revise`：重簽單一階段，後續階段標成需要重檢。靜默改檔仍擋下。
+- 旁白、鏡長、語速、章節、信心用語的新檢查只作警告。
 
 ## New features
 - General `init` — creates independent topics, not tied to Point Nemo's 108 shots.
@@ -14,9 +19,11 @@
 ## Quick start
 
 ```bash
-python scripts/workflow_v13.py init ./new_project --slug new_project --title "你的科普主題" --duration-ms 1080000
+python scripts/workflow_v13.py init ./new_project --slug new_project --title "你的科普主題" --channel blackbear-science
 python scripts/workflow_v13.py status ./new_project
 python scripts/audit_v13.py ./new_project --gate handoff
 ```
+
+自然教室長片用 `--channel blackbear-science`（1080p、16:30）。已簽核後要改檔，用 `revise`，見 `SKILL.md`。
 
 A brand new empty project correctly FAILS handoff until researched and populated. Preserve original approved files; don't invent factual proof, asset rights, external tool execution or release authority. See `INSTALL.md` and `references/v13_workflow.md`.
