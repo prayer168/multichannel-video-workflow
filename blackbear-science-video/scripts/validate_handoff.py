@@ -47,6 +47,14 @@ def main(root):
             warnings.append(f'{name}: unresolved rights ({s["rights_status"] or "blank"})')
     if not shots: errors.append('no shots: incomplete package')
     if pos!=target: errors.append(f'timeline {pos} ms != target {target} ms')
+    if m.get('timing_source')=='tts_actual':
+        log=root/'reports/timing_recalc.jsonl'
+        rows=[ln for ln in log.read_text(encoding='utf-8').splitlines() if ln.strip()] if log.is_file() else []
+        if not rows: errors.append('timing_source tts_actual without reports/timing_recalc.jsonl')
+        else:
+            last=json.loads(rows[-1])
+            if last.get('measured_duration_ms')!=pos or not (last.get('reason') or '').strip() or not (last.get('reviewer') or '').strip():
+                errors.append('timing recalc log does not match timeline')
     for c in claims:
         for ident in filter(None,map(str.strip,c['source_ids'].split(';'))):
             if ident not in sids: errors.append(f'{c["claim_id"]}: unknown source {ident}')
