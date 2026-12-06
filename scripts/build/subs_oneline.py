@@ -163,6 +163,13 @@ def main():
     font, fdir = ("Microsoft JhengHei", "C:/Windows/Fonts") if win else ("Noto Sans CJK TC", "/usr/share/fonts/opentype/noto")
     F = FORMATS[a.format]
     cues, aligned, est = make_cues(srt, wav, F["maxl"])
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from subtitle_gaps import subtitle_gaps
+    gaps = subtitle_gaps(cues)
+    if gaps:
+        print(f"注意：旁白時段內有 {len(gaps)} 處字幕空白超過 3 秒，請在製作紀錄說明是刻意留白或漏字")
+        for start, end, gap in gaps:
+            print(f"  {start:.2f}–{end:.2f}s（{gap:.2f}s）")
     base = os.path.join(mid, "字幕", "字幕_zh-TW_單行" + ("_shorts" if a.format == "shorts" else ""))
     write(cues, a.format, base + ".ass", base + ".srt", font)
     print(f"單行字幕 {len(cues)} 行（對齊停頓 {aligned}、字數估計 {est}；最長 {max(wlen(t) for _, _, t in cues):.0f} 字）→ {base}.srt")

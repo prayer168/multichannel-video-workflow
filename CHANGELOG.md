@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.45.0] - 2026-12-06
+黑熊老師同意依「自然教室標竿長片」報告第 7 節修改技能，並加上第 15 條修訂重簽。根技能 2.45.0，子技能 BlackBear Science Video V1.4.0。沒有編造觀眾數據或科學事實，也沒有改已公開的影片。
+
+### 對應建議
+- #1：新增 `references/longform-beat-sheet.md`（採用報告第 5 節）。子技能 B、C1、C2 必讀此檔、`profiles/blackbear-science.md` 與 `references/style-guide.md`。根技能第 2 節改指向該檔。
+- #2：長片固定元素寫進頻道設定檔與自檢表。招呼放在三拍之後、不放第一句；「考考你」改為建議；「黑熊觀察任務」片尾口說並寫進說明欄；保留固定結語。Shorts 不套用。自檢表逐項寫明長片與 Shorts 是否適用。
+- #3：新增 `references/templates/02_成效與復盤.md`。數據只來自 YouTube Studio 匯出的 CSV，或黑熊老師授權的唯讀 YouTube Analytics。沒有填任何基準數字。尼莫點與洋流的復盤是空白待辦：`references/reviews/`。
+- #4：自檢表加入可量測項目：主題名詞與標題承諾在 30 秒內、10 秒內有真實畫面、靜音看 30 秒能懂主題。
+- #5：節奏轉換類型（小熊吐槽、反問觀眾、比喻、換真實資料、互動比對）。長片約每 5 分鐘一個重啟點，寫在節拍表的 B-mid。
+- #6：`blackbear-science-video/scripts/audit_v13.py` 的新檢查只報 WARNING，不升為 BLOCKER。
+- #7：`shots.csv` 選用 `speaker`、`beat_id`、`retention_device`、`sync_keyword`、`footage_kind`。缺欄的舊專案仍可通過。
+- #8：manifest 選用 `timing_source`（`planned` 或 `tts_actual`）。`retime` 可重算鏡長並留紀錄，不改 `original/`。
+- #9：T0／T1 接受「自動預審（分級規則 v1，使用者授權）」。權利表選用 `tier`、`attribution_required`、`modifications`。
+- #10：D 階段範本改為 1080p 逐章循環，並指向擦聲、同步、權利預審與成片硬指標。4K 與 20–30 秒只留技術煙霧測試的註記。
+- #11：`init --channel blackbear-science` 預設 1920×1080、990000 ms 與章節範本。科學與幽默比例改讀頻道設定檔，不寫死 70:30。
+- #12：`references/seo.md` 規定片頭併入第一章、片尾不列章。`references/subtitle-style.md` 與 `scripts/build/subs_oneline.py` 會指出旁白時段內超過 3 秒的字幕空白。
+- #13：`claims.csv` 選用 `confidence_wording`。有填時檢查主張句是否保留機構的信心方向。只改範本與檢查，沒有改已公開影片。
+- #14：本檔承接原 `SKILL.md` 開頭的版本敘述，原文保留在文末「自 SKILL.md 移入的版本敘述」。
+- #15：`workflow_v13.py revise` 可重簽單一階段，記錄原因、審查者、修改前後雜湊；後續階段標成 `NEEDS_RECHECK`。未重簽就改檔，交接檢查仍然擋住。
+
 ## [2.44.0] - 2026-11-26
 ### Changed
 - Claude Code 交付成片、字幕與上架文案，不生成縮圖或呼叫 Codex 生圖；接手上架的 Codex 自行產生與驗收縮圖、Shorts 封面及 Facebook 分享圖，保留已核定圖。
@@ -665,3 +685,77 @@
 - `references/templates.md`：專案卡、選題評估、腳本、分鏡、剪輯、上架、發布、復盤範本
 - `references/prompts.md`：縮圖與插畫生圖、TTS 聲線、對嘴吉祥物提示詞
 - `README.md`、`VERSION`、`CHANGELOG.md`
+
+## 自 SKILL.md 移入的版本敘述（原文保留）
+
+以下段落在 2.45.0 之前放在 `SKILL.md` 開頭。移入此處是為了讓技能本文只留現行版本。一個字都沒有刪。
+
+目前版本：2.44.0（2026-11-26）。**分工更新**：Claude Code 完成影片、字幕、逐字稿、權利紀錄及上架文案後即可交付，不生成縮圖、Shorts 封面或 Facebook 分享圖，也不在製作階段呼叫 Codex 生圖；使用者交給 Codex 上架後，由 Codex 讀取成片與文案，依縮圖子技能生成、驗收並上架所需圖片，沿用已核定圖片。kwAt 最小回傳第 1 格、快彈簧需留間距（2.43.1）。2.43.0：**旁白與動畫要同步、畫面不可留白**：時間軸存每個字的實際發音影格（`scripts/build/char_marks.py`），`kwAt()` 提前 10 格觸發、彈出動畫約 8 格到位、場景內延遲 ≤5 格，成片用 `scripts/build/check_sync.py` 互相關驗配音位置；非實拍鏡頭一律墊動態底層（`assets/remotion-kit/ambience.tsx`：光束、焦散、海洋雪、氣泡、海帶珊瑚、遠景生物），概念卡內要有會動的小場景，抽象量畫成過程，不可只有方框與文字。本機 whisper 太慢時改走 `tts_raw.py`＋有提示對齊＋`resplit_voice.py`。見 `references/chapter-production-loop.md` 第七～九節。2.42.2：**旁白畫面不可只有文字、方框、箭頭**：每句旁白講到的東西與過程都要畫成細緻、會動的圖像（細緻太空器、碎片粒子、電漿尾焰、軌道變化、解體），放在真實底圖上，文字只留關鍵詞；抽影格時主畫面是文字或流程圖就重做，見 `references/chapter-production-loop.md` 第三節。2.42.1：**正式版不放左上角素材分類標示與鏡號**（必要的「實拍：…非○○」「示意」說明留在各鏡角標與說明欄）；**鏡頭節奏再收緊**：配音後留白 ≤0.35 秒、頭 0.15／尾 0.25 秒、轉場淡入淡出 4 影格、純畫面鏡 60%（至少 4 秒）。見 `references/chapter-production-loop.md` 第二、六節。2.42.0：**素材權利分級預審**：成片後用 `scripts/build/rights_precheck.py` 自動重查檔案指紋、原頁授權、人物（含人臉偵測）、標誌、第三方署名，T0 免審／T1 自動通過直接標 APPROVED，只把 T2 例外附建議交給使用者（`references/rights-tiered-review.md`）。2.41.3：Shorts 說明欄的完整版連結交付時寫 `{{LONG_VIDEO_URL}}`，上架時由 `youtube-publish`（Codex）在主片公開後補上實際網址（見 `youtube-publish/SKILL.md`）。2.41.2：**縮圖在 Claude Code 直接調用 Codex**：`codex exec` 在本機純英文路徑工作資料夾執行（雲端硬碟路徑會讓沙箱失敗）、先測額度、產出後回 Claude Code 驗收再複製回交付資料夾，不必切換視窗，見 `youtube-thumbnail-strategist/references/codex-images-handoff.md`。2.41.1：whisper 對齊加逾時、整片逐章製作踩坑（漏念整句、整章人聲軌、public 同步）見 `references/chapter-production-loop.md` 第五節。2.41.0：**長片逐章製作與擦聲關卡**：每章做完先跑擦聲檢核（逐檔＋`voice_stem_from_timing.py` 整章人聲軌），「摩擦／爆音」「句中換氣／擦聲」都 0 處才交片、才做下一章；`narration_noise_check.py` 新增句中換氣偵測與爆音併段，`gemini_tts.py` 新增 `--pace fast`（約 300 字／分）、`--speaker cub`（小熊 Laomedeia）並自動清理；依旁白關鍵詞加動態元件、角色台詞要配音。見 `references/chapter-production-loop.md`。2.40.1：照片與影片素材一律先找可商用的真實檔案（由 Claude 自行決定），真的找不到才回報「沒有」，再調用 Codex API 生成標「示意」的圖。2.40.0：**真實底圖＋程式動態層分工**：地圖、地景、天體、生物與實物一律用真實地圖或可商用圖片當底圖（Copernicus Sentinel、NASA、Natural Earth、GEBCO、OpenStreetMap、國土測繪中心開放圖層、CC0／CC BY 照片），找不到時才用標「示意」的 AI 生成圖；Claude Code 只畫隨旁白變化的動態元件（箭頭、定位點、路徑、高亮、長條、引線、淡出圖層、運鏡、字幕、角標），不從零畫地圖或地景。素材由 Claude 自行挑選下載（使用者授權），`assets/licensed/sources.json`＋`CREDITS.md` 記錄授權，畫面標來源。見 `references/real-base-motion-layers.md`。
+
+2.39.0（2026-11-24）：**自然教室右下角改放小熊掌**：黑熊老師的自然教室影片右下角只放核定熊掌 `paw_approved.png`（約 104 px、右下各留 28／24 px），不再疊黑熊老師講課角色；AI 觀測站不變。規格與 ffmpeg 疊加指令見 `references/fixed-settings.md` 第四節；`build_video.bat` 尚未依頻道分流。
+
+2.38.0（2026-11-24）：新增本機動態試片的畫面驗收、局部重渲染及成片後代理交接。見 [本機動態試片](references/local-motion-pilot.md)。
+
+2.37.0（2026-11-24）：**收錄科普紀錄片前製子技能 BlackBear Science Video V1.3**：`blackbear-science-video/` 提供 A→C3 階段關卡（不能跳關）、來源／主張／鏡頭／素材 ID 對應、逐鏡科學審查與權利決定、`original/` 雜湊鎖、檢查點與還原、交接 ZIP 校驗及 720p 原創向量技術煙霧測試；production／release 關卡一律維持 BLOCKED 直到具名審查者簽核。入口見 `blackbear-science-video/SKILL.md`。
+
+2.36.1（2026-11-19）：**不使用 TinyURL 短網址**（2026-11-19 使用者指定）：YouTube 說明欄、置頂留言、臉書文、Reels、LINE 分享等所有文案一律放原始完整網址（例如 `https://www.youtube.com/watch?v=…`），其他第三方短網址也不用；既有文案出現 tinyurl.com 時改回原網址。
+
+2.36.0（2026-11-19）：**多社團發布**：安全規範新增 D2 節，同一支影片發到多個臉書社團時，依社團讀者改寫（不是換字躲偵測）、依建議間隔分散發布；社團規則統一記在 `youtube-publish/references/facebook-groups.md`。
+
+2.35.1（2026-11-19）：**與 Codex 副本對齊**：安全規範移到 `youtube-publish/references/facebook-post-safety.md`（單獨安裝的 youtube-publish 也讀得到）；`youtube-publish` 收錄 AI Watch 的 LINE 群組清單，以及兩頻道 Shorts 一律設為「非兒童專屬」的規則。
+
+2.35.0（2026-11-19）：**Facebook 科普貼文發布安全規範 V1.0**：所有臉書貼文（主片、Shorts、Reels、社團）先依 `youtube-publish/references/facebook-post-safety.md` 撰寫並判定 READY／REVIEW／BLOCK；社團每次查核規則，無法查核即暫停；內容以知識價值優先，Hashtag 2～4 個、少量 emoji、不用強迫式分享請求；附八項發布檢核（2026-11-19 使用者提供）。
+
+2.34.0（2026-11-17）：**逐句 Gemini 配音工具收錄**：`scripts/build/gemini_tts.py` 以黑熊老師核定聲線（`gemini-3.8-flash-tts`／Achird＋固定 Style）整組產生旁白，用 whisper.cpp 對齊後切成「一句一檔」，自動去除換氣與擦聲、偵測沒念到的句子；給需要把每句放在指定秒數的剪輯使用（見 `references/fixed-settings.md` 第一節「逐句配音」）。
+
+2.33.0（2026-11-16）：**上架流程加入 Facebook Reels**：`youtube-publish` 完整批次在主片臉書宣傳貼文公開後，另把三支 Shorts 的直式影片發成三支 Facebook Reels（「陳無敵」個人檔案），以主片臉書貼文公開日 F 為準，F+1、F+2、F+3 台灣時間 20:00 排程，與 Shorts 同步；Reels 是影片，不以一般貼文或附圖代替，逐支查重並核實排程（2026-11-13 使用者指定，見 `youtube-publish/references/facebook-workflow.md`）。上架 manifest 範例的 Shorts 加入 `thumbnail`（各支 `製作後/縮圖.jpg`）。
+
+2.32.0（2026-11-16）：**旁白逐字時間與同步元件正式收錄**：`scripts/build/narration_word_timing.py` 用本機 whisper.cpp 把定稿旁白逐字對回配音，輸出 `words.json`（每句、每字開口秒數），讓動作落在關鍵詞開口那一刻；同一支工具兼作配音內容核對（整段辨識出現簡體、跳句或重複時先切段重聽，不直接判定配音離稿）。`motion-explainer-workflow/template/narration-sync-components/` 是「給時間 t 回傳 SVG」的同步元件庫與試片。說明見 `motion-explainer-workflow/references/narration-sync-components.md`。
+
+2.31.0（2026-11-15）：**縮圖全面改由 Codex 調用 Images 2.6**：主影片與三支 Shorts 剪輯完成後，主影片 YouTube 縮圖（A/B/C 三款）、三支 Shorts 封面、主片與三支 Shorts 的 Facebook 分享圖共 8 張，一律由 Codex 調用 Images 2.6 生成，繁體中文標題直接畫在圖上並逐字核對；不再用截幀或 `fb_cover.py` 當成品，也沒有本機備援。流程見 `youtube-thumbnail-strategist/SKILL.md` 與 `youtube-thumbnail-strategist/references/codex-images-handoff.md`。
+
+2.30.0（2026-11-14）：兩個頻道的成片後縮圖由 `youtube-thumbnail-strategist/SKILL.md` 處理，含長片三款候選、Shorts 封面影格與上架檔交接。
+
+2.29.0（2026-11-10）：**整合音樂 MV 與藝術動畫工具**：核對並在 Windows 本機安裝〈AI 寫程式做音樂 MV〉影片推薦的三個 repo（皆 MIT，釘選版本）——mv-director 負責音樂 MV 的分軌、測拍、逐字對齊、卡點表與 `check.py` 成片量測；huashu-art-motion 提供 9 種解說語法片段與 `film_gate.py` 反 PPT 成片門禁；lemo-opuscar 只當 66 種風格的參考。都不裝成 skill，只叫用腳本；繁體字型、音樂授權、品牌接合與試跑紀錄見 `motion-explainer-workflow/references/music-mv-tools-integration.md`；`references/music-video-workflow.md` 新增 mv-director 指令對照與驗收門檻。完整 MV 試跑待使用者提供有授權的歌曲。
+
+2.28.0（2026-11-04）：**整合 Motion Showreel 與動態圖文三停點**：本機安裝 ConardLi/garden-skills 的 Motion Showreel（MIT，釘選 `2b9a893`）並叫用其渲染、確定性、文字框景、成片硬指標、工作區預覽與混音腳本；動態圖文類影片只在需求確認、風格幀、匯出前三處停下；brief 增加對標／三種講法／鉤子與記憶點／禁止清單；新增反 PPT 檢查、渲染層對照表、音效提示表、AI 觀測站開源專案片做法；白板＋黑熊雲端試跑通過（`motion-explainer-workflow/references/motion-showreel-integration.md`）。
+
+2.27.0（2026-11-04）：**旁白同步動態圖文實作要點**：鏡頭在旁白關鍵詞抵達、快速列舉時保持全景依序標註、引線隨運鏡換算且不遮主體／角色／字幕、Natural Earth 真實地圖、授權照片去背合成並標示示意、全片渲染前先審逐句靜幀條（`references/image-led-motion-graphics.md`「程式實作要點」）。
+
+2.26.0（2026-11-04）：**旁白完整視覺覆蓋定案**：全片依旁白逐句安排具體畫面，圖片、地圖、實物、UI、程式圖解與有目的的推拉平移共同承載內容，不以長段純文字／數字動畫代替；部位標示不遮主體，示意合成清楚標示。詳見 `references/image-led-motion-graphics.md`。
+
+2.25.0（2026-11-03）：**黑熊老師聲線定案**：Achird＋Style 語速改為 270～290 字／分，由模型直接講快、禁止事後拉速；新增核定參考樣本與量測範圍（`references/fixed-settings.md` 第一節「聲線定案與參考樣本」、`assets/brand-approved/v1/blackbear-science/voice/`）。
+
+2.24.0（2026-11-03）：新增 **Shorts 臉書宣傳文**：三支 Shorts 每支都要有自己的臉書宣傳套件（`製作後/臉書宣傳/`：中文文案、直式分享圖 1080×1350、一鍵複製頁），文案導回長片；`fb_post.py` 支援新資料夾配置、`--long-url` 與直式分享圖，詳見階段 7.5。
+
+2.23.0（2026-11-03）：新增 `motion-explainer-workflow/references/code-motion-prompt-workflow.md`，把 AI 程式動態圖形提示詞、短片原型、具體迭代、專案配方轉用測試及正式渲染交接接入動態圖文製作；模型比較視為需重複驗證的實驗，不把單次展示當成效能基準。
+
+2.19.0（2026-11-03）：新增選用的音樂事件驅動 MV 流程：`references/music-video-workflow.md`，涵蓋音樂事件分析、歌詞語意分鏡、節拍卡點與成片驗收；不代表現有產生器已支援音樂分析。
+
+2.18.0（2026-10-31）：擴充**自然教室選題雷達**：除自然月曆外，每輪再檢查五類延伸題材——自然科學相關節慶、天文大事、環境生態最新議題、自然科學相關最新研究、有趣的自然科學小故事；新增國際日／節慶月表、各類來源與查證規則（`profiles/blackbear-science.md`、`references/topic-radar.md`）。
+
+2.17.0（2026-10-30）：新增**聲線一致性檢核**：`scripts/build/voice_consistency_check.py` 逐句比對音高、亮度與音色，列出偏離句和不同次產生的接縫給使用者聆聽，不一致就整幕重做直到一致（`references/fixed-settings.md` 第一節）。
+
+2.16.0（2026-10-23）：新增旁白驅動畫面設計參考：`references/narration-led-visuals.md`，說明如何從旁白語意選畫面、動作、鏡頭與節奏，附可直接交給動畫／剪輯代理的提示詞。
+
+2.15.0（2026-10-22）：新增**去除摩擦聲／爆音檢核**：`scripts/build/narration_noise_check.py` 找出旁白中不在說話卻很大聲的短促雜音並可自動靜音；配音到齊與成片前各跑一次（`references/fixed-settings.md` 第一節）。
+
+2.14.0（2026-10-22）：本版以《地球離太陽最近，為什麼是冬天？》完成動態圖文子技能第一支實作：Remotion／HyperFrames 同鏡實測（`motion-explainer-workflow/references/tool-choice.md`），並在 `references/fixed-settings.md` 加入「TTS 產生後用語音辨識核對」與「使用者不在時改用 make_narration.bat」。
+
+2.13.0（2026-10-21）：本版新增子技能 `motion-explainer-workflow/`（動態圖文剪輯：旁白定稿後的畫面製作，Remotion 與 HyperFrames 雙工具、Windows 安裝檔與 `preflight.py` 環境檢查），並依使用者決定**所有影片改為不燒錄字幕**，只交付成片＋單行 SRT（`subs_oneline.py` 需 `--burn` 才燒錄），詳見 `references/subtitle-style.md`。
+
+2.12.0（2026-10-21）：本版新增九套擴充材質（光影皮影戲、黑板粉筆、藍晒日光圖、立體翻翻書、桌面實物定格、燈箱沙畫、復古天文圖鑑、夜光星空、毛線刺繡），皆為提案狀態、首次採用前先做一鏡測試，詳見 `references/advanced-animation.md` 4.1。
+
+2.11.0（2026-10-21）：本版重定「黑熊老師的自然教室」頻道定位：三句定位標語並存、八個內容系列、台灣自然月曆時序錨點、每月節奏與「考考你」「黑熊觀察任務」「迷思破解」固定元素；選題改以時序與季節性為主，不再以各校教學進度表排序，詳見 `profiles/blackbear-science.md`。
+
+2.10.0（2026-10-21）：本版把嵌入字幕寫成固定設定：一次一行、白字黑框無底色、水平置中離下緣 96 px、換行點對齊旁白停頓，並新增字幕安全區（圖卡與動畫自動縮到 y 880 以上）、Shorts 字幕規格與 `scripts/build/subs_oneline.py`，詳見 `references/subtitle-style.md`。
+
+2.9.1（2026-10-21）：本版規定 AI Studio 配音的產生、下載 WAV、確認檔案與改名歸檔一律由 AI 操作，並記錄播放器擋住 Run、下載位置等踩坑，詳見 `references/fixed-settings.md` 第一節。
+
+2.9.0（2026-10-21）：本版新增「觸動人心與留存」腳本規則：三拍開場、觀眾當主角、懸念兌現、真實卡關、教學現場故事、節奏轉換、情緒弧線、結尾回扣、前 10 秒對上標題縮圖、具體留言問題，附腳本自我檢查表與續看率曲線復盤，詳見 `references/style-guide.md` 與 `profiles/ai-watch.md`。
+
+2.8.0（2026-10-21）：擴充 AI 觀測站選題雷達：新增價格與方案、安全與爭議、教育與教師應用三類題材，加入台灣可用性、需求證據、Shorts 延伸潛力附加評分與時事／長青標示，並寫入量化來源備援流程，詳見 `references/topic-radar.md`。以下版本敘述保留歷史功能紀錄。
+
+2.7.0（2026-10-17）：新增剪輯技能銜接與三份影片逐字稿分析，詳見 `video-editing-workflow/SKILL.md`、`references/three-video-editing-analysis.md`、`references/editing-workflow-methods.md`。
+
+版本：2.6.0（2026-10-15）；新增元件動畫、旁白逐句對齊及左講者／右動畫版型（references/ui-narration-animation.md）。2.5.1（2026-10-14）：新增逐步引導製作（references/guided-production.md）：先選頻道與主題，再選風格、形式、腳本和代表預覽，確認後才製作。2.5.0（2026-10-13）：新增進階動畫模組規格（references/advanced-animation.md）：六種材質、九種模組、片頭變體提案、提示詞與驗收。規格已整合，新渲染器與新片頭尚未實作。2.4.1（2026-10-11）：新增主影片＋三支 Shorts 的四資料夾交付規則、台灣時間正式輸出檔名、整合上架文案 TXT 與獨立最終逐字稿（`references/project-layout.md`）。2.4.0：新增**實測錄屏影片流程**（`references/real-test-workflow.md`：結論只能來自錄影、卡片框合成、片段表、抽格核對）、**AI 影片生成工具補充**（`references/ai-animation.md`：Google Flow 建立角色與英文提示詞）、**Windows 旁白產生器**（`scripts/build/make_narration.bat`／`make_narration.py`）。2.3.0：加入 YouTube 成長追蹤與公平實測流程；新增生活化角色動畫、實測分支、分鏡預覽與可驗證的 ZIP 製作交接（`references/animation-handoff.md`、`scripts/pack_video_bundle.py`）。保留 2.1.0 的固定製作設定：黑熊老師片頭、Achird 固定 Style、原創配樂、右下角黑熊老師講課與 Windows 一鍵檔。repo、技能識別與安裝資料夾為 `multichannel-video-workflow`。

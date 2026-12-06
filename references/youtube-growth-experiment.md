@@ -23,8 +23,9 @@
 保留 README.md、START_HERE.md、素材清單.json、MISSING_ASSETS.md、三階段資料夾、可重現實測的 CSV 與錄屏。遵循 pack_video_bundle.py 的 CRC、SHA-256、缺件檢查。不得假稱影片已渲染、配音已完成或已上架。
 
 ## 5. 上架與四個觀察時間點
-在 24h、72h、7d、28d 記錄：impressions、CTR、views、average_view_duration、average_percentage_viewed、first_30s_retention、traffic_browse、traffic_suggested、traffic_search、traffic_external、likes、comments、subscribers_gained。
-每次複盤要記一個觀察、二個可能原因及下一個有明確驗收方式的修改；低樣本 CTR 避免過度推論。比較「每千次觀看帶來訂閱」，不能只看總觀看數。
+在 24h、72h、7d、28d 記錄：impressions、CTR、views、average_view_duration、average_percentage_viewed、first_30s_retention、traffic_browse、traffic_suggested、traffic_search、traffic_external、likes、comments、subscribers_gained。留存曲線另記約 30 秒、約 1 分鐘、約一半、結尾四個點。
+表格用 `references/templates/02_成效與復盤.md`，填進該支 `製作後/02_成效與復盤.md`。數字只來自 YouTube Studio 匯出的 CSV，或頻道擁有者授權的唯讀 YouTube Analytics。沒有這兩種來源就保持空白、標待辦，不要估算，也不要寫外部頻道的平均。自然教室的尼莫點、洋流兩支復盤目前是待辦：`references/reviews/待辦-尼莫點-成效與復盤.md`、`references/reviews/待辦-如果洋流停止了-成效與復盤.md`。
+每次複盤要記一個觀察、二個可能原因及下一個有明確驗收方式的修改；低樣本 CTR 避免過度推論。比較「每千次觀看帶來訂閱」，不能只看總觀看數。留存目標只跟本頻道自己累積的歷史比。
 
 ## 6. AI Watch 三關案例（可作模板）
 T1：12 項零散待辦→優先、期限、依賴和待確認事項。
@@ -33,4 +34,4 @@ T3：帶 3 個已知問題的程式專案→修正並執行測試。
 此案例只是任務設計；尚未取得實測結果，不得寫成產品勝負或官方保證。
 
 ## 7. 每週檢討
-每週比較上一週四類內容：流量型、訂閱型、品牌型與 Shorts 導流；根據數據保留有效型態，不使用固定 CTR 或一定爆紅的話術。出片前重新核對產品現行名稱與可用性。
+每週比較上一週四類內容：流量型、訂閱型、品牌型與 Shorts 導流；根據數據保留有效型態，不使用固定 CTR 或一定爆紅的話術。留存與點閱只跟本頻道已填進復盤表的歷史比，不引用外部平均。出片前重新核對產品現行名稱與可用性。數據仍只來自 Studio CSV 或擁有者授權的唯讀 Analytics。
