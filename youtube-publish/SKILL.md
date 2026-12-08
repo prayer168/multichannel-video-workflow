@@ -58,6 +58,8 @@ Claude Code 完成正式影片、字幕、逐字稿、授權紀錄及上架文�
 
 ## 上傳前完成準備
 
+使用者要求檢查成片或「OK 才上架」時，依 [成片逐段與科學動畫驗收](../references/finished-video-quality-review.md) 驗收實際待上傳版本及各支 Shorts；受影響影片有重大錯誤、檢查未完成或 FAIL 時先修復並複驗，不公開或排程，逐支記錄結果。
+
 讀 [references/studio-workflow.md](references/studio-workflow.md) 操作與復原規則。使用 `scripts/preflight.py` 檢查 manifest、路徑、文案與檔案指紋；它**不會上傳，也不判斷影像內容**：
 
 ```text
