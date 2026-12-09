@@ -7,6 +7,8 @@
 
 ## 2.46.0：成片逐段與科學動畫驗收
 
+2.47.0 新增 [科學動畫元件與物理原則驗證](references/science-animation-physics.md)：風流線、地球自轉與受光、3D 光錐、影子、寫實地形、手寫紀錄與原子筆動畫的共用元件（`motion-explainer-workflow/template/science-components/`），以及 `scripts/build/physics_checks.mjs` 物理自我測試、`scripts/build/asr_align_lines.py` 語音辨識分句對齊。
+
 新增 [成片逐段與科學動畫驗收](references/finished-video-quality-review.md)，逐支檢查主片與 Shorts 的旁白、畫面、物理示意、字幕斷句和手機可讀性，記錄問題與修正後複驗；「檢查 OK 才上架」須先完成各支受影響影片的驗收。
 
 ## 2.45.0：長片節拍、成效復盤與修訂重簽

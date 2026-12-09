@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.47.0] - 2026-12-09
+依《消失的冬天》審片回饋（地球沒自轉、亮面沒對太陽、手電筒方向錯、風用直線箭頭、山太粗糙、影子方向錯、日記與紀錄表空白）新增：
+- `references/science-animation-physics.md`：旁白講到就演出；各現象禁止與正確畫法對照表；物理驗證流程；語音辨識分句；Shorts 直式取景。
+- `motion-explainer-workflow/template/science-components/science_components.js`：`windFlow`、`pressureCell`、`islandObstacle`、`terrainFlow`、`flashSetup`／`camera`、`shadowOffset`、`earthLightBucket`、`writeText`／`penLoop`／`ballpoint`。
+- `scripts/build/physics_checks.mjs`：21 項物理自我測試（高低壓旋向、島嶼繞流、迎風坡上升、光斑 1/cosθ、影子方向與長度、地球受光）。
+- `scripts/build/asr_align_lines.py`：sherpa-onnx 中文語音辨識＋動態規劃對齊逐字稿，修正句尾跨鏡頭導致 Shorts 漏句。
+- `SKILL.md`、`README.md`、`references/finished-video-quality-review.md` 接入。
+
 ## [2.46.0] - 2026-12-09
 新增成片逐段與科學動畫驗收參考：主片及每支 Shorts 對照實際版本檢查畫面、旁白、物理示意、字幕斷句、手機可讀性與修正後複驗；剪輯及上架技能接入。未實測項不可標為通過；使用者要求檢查 OK 才上架時，未完成或失敗的受影響影片不可公開或排程。
 
