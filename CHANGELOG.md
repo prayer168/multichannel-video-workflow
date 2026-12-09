@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.48.0] - 2026-12-09
+依使用者在《消失的冬天》上架後的指示，把上架的配套動作寫成預設：
+- `youtube-publish/SKILL.md`：上架預設包含四支置頂留言、Facebook 宣傳貼文、三支 Facebook Reels 排程與 LINE「無敵備份區」主影片介紹，不再逐項詢問。排程中的 Shorts 是私人影片，YouTube 不開放留言，改在各自公開日 20:05 以提醒補做；state 新增 `pinned_comment`。新增「LINE 無敵備份區」一節：只傳主影片介紹（標題、說明欄開頭、網址），其他都不放；用剪貼簿貼上整則訊息，避免換行即送出。
+- `youtube-publish/references/studio-workflow.md`：新增「大檔案分段上傳」，瀏覽器擴充功能單次上傳上限約 3.8 MB 時，切塊送入頁面、比對 SHA-256 後再交給上傳欄位；字幕與縮圖直接送隱藏 input；元素參照一律用剛查到的。
+- `youtube-publish/references/facebook-workflow.md`：新增實作注意：沒有交付臉書文時的改寫方式、用貼上事件保留分段、排程 Shorts 宣傳文要移除顯示 404 的連結預覽、Reels 的字幕檔名與 AI 標示（Meta 對寫實 AI 旁白的要求）、Content Library 核對排程。
+- `youtube-publish/references/facebook-groups.md`：AI 實作與創作社群完成查核（使用者為管理員、無社團規則、說明歡迎分享作品），狀態改為可發。
+
 ## [2.47.0] - 2026-12-09
 依《消失的冬天》審片回饋（地球沒自轉、亮面沒對太陽、手電筒方向錯、風用直線箭頭、山太粗糙、影子方向錯、日記與紀錄表空白）新增：
 - `references/science-animation-physics.md`：旁白講到就演出；各現象禁止與正確畫法對照表；物理驗證流程；語音辨識分句；Shorts 直式取景。

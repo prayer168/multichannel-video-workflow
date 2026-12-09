@@ -38,6 +38,15 @@
 5. 立即發布後在該目的地核實文案與附件出現，開啟時間戳記取得獨立貼文網址。排程貼文則在排程清單核對文案、圖片、目的地及確切時間，記錄 scheduled。已排程的同一貼文續作時核對原紀錄，避免再次發布。介面顯示待審核時記錄待審核。結果不明先查頁面，再決定是否重試。
 6. 將每處貼文網址或排程項目 ID、對應影片、實際發布／已排程／待審狀態、publish_at、timezone 及限時動態選擇寫入影片專案的 Facebook發布結果.md。可取得時保存可辨識目的地與貼文的截圖。
 
+## 實作注意（2026-12-09）
+
+- **沒有交付臉書文時**：依 `facebook-post-safety.md` 從上架文案改寫，不加入文案以外的新事實；個人版講科學、AI 實作社群版講製作方法（例如物理驗證、語音對齊），並把全文存到專案 `臉書宣傳/` 與 `Facebook發布結果.md`。
+- **文字輸入**：Facebook 編輯器用 `execCommand('insertText')` 會失去分段；改用在編輯框派送帶 `text/plain` 的 `ClipboardEvent('paste')`。貼上前確認框內是空的（必要時 Ctrl+A、Delete），貼完比對字數，避免整段重複。
+- **Shorts 連結預覽**：Shorts 宣傳文排程時，對應的 Shorts 還是私人，連結預覽卡會顯示「404 Not Found」並跟著貼文發出；排程前按預覽卡的垃圾桶移除，連結仍留在文字裡。
+- **個人檔案排程**：專業模式的個人檔案在建立貼文下方有「Schedule」，可選日期與時間（以瀏覽器時區 Asia/Taipei 顯示）；排好後到 Creator Dashboard → Content Library → Scheduled 核對。
+- **Reels**：從 `https://www.facebook.com/reels/create` 建立；影片用分段上傳法送入（見 `studio-workflow.md`）。字幕在 Closed captions → Upload，檔名須是 `captions.zh_TW.srt` 這種格式；Facebook「自動加字幕」預設開啟，保留預設。下一步的設定頁要開 **Add AI label**：Meta 規定用寫實 AI 合成旁白的 Reel 需要標示（2026-12-09 查官方說明）；再按 Schedule 設定 F+1～F+3 的 20:00。等出現「Your reel is safe to publish」再排程最穩。
+- **社團**：AI 實作與創作社群由使用者本人管理，社團說明歡迎分享作品並註明來源；依 D2 節，同一批只在社團發主片貼文，Shorts 宣傳文只發個人檔案。
+
 ## 遭移除、拒絕或限制
 
 收到 Facebook 移除、拒絕或限制通知時，停止重發同一內容，保存通知、貼文、時間與位置，分辨是 Meta 處分或社團管理員決定，依規範 H 節提出修改或申訴建議並記入「已知風險紀錄」；不得用其他帳號、隱藏網址或自動改寫規避。

@@ -19,6 +19,19 @@
 - Shorts 上傳後、完成本次工作前到內容詳情設定「相關影片」，選同頻道已公開主片並儲存；無功能就記 `unavailable` 及原因。 然後重新開啟每支詳情，比對「相關影片」及說明欄內的實際主片網址；任何缺漏或錯誤都補正、儲存並再次確認，逐支記錄結果。Shorts 超過一分鐘且有有效 Content ID 聲明時，依官方說明可能全球封鎖，不宣稱可正常觀看。
 - 截至查閱日期，官方說明已支援在電腦 Studio 的「內容 → Shorts → 詳情 → 縮圖 → 上傳檔案」新增自訂縮圖，需要帳戶驗證，建議 9:16。有交付縮圖就嘗試此功能並核實儲存；實際帳戶尚無此介面時記限制。不要為了自訂封面擅自修改影片或要求安裝手機模擬器。
 
+## 大檔案分段上傳（2026-12-09 實測）
+
+Claude in Chrome 的 `file_upload` 單次上限約 3.8 MB；Chrome 在電腦操作權限只能「看」，不能代為操作原生選檔視窗。使用者在選檔視窗選的檔案也可能沒有進到 Claude 的分頁。影片超過上限時：
+
+1. 在工作區用 `split -b 3600000 -d -a 3` 把正式檔切塊，先記錄原檔 SHA-256。
+2. 在頁面用 JavaScript 建一個暫時的 `<input type=file id=__claude_chunk>`，監聽 change 把每塊存進 `window.__chunks`；用 `file_upload` 逐塊送進去（每次一塊）。
+3. 在頁面把各塊依檔名排序組成 `Blob`，以 `crypto.subtle.digest('SHA-256')` 比對原檔指紋，一致才包成 `File`（保留原檔名、`video/mp4`）。
+4. 用 `DataTransfer` 把檔案放進 Studio 上傳對話框的 `input[type=file]`，觸發 `change`，等出現影片連結後立刻存 state。
+
+頁面重新整理或換頁後暫存會消失，要重送。這個方法同樣適用 Facebook Reels（origin 用 `https://www.facebook.com`）。縮圖、字幕檔小於上限，直接 `file_upload` 到對應的隱藏 input 即可（字幕在「上傳檔案」選項按下後會出現 `captions-file-loader`，不要按「繼續」以免開出原生選檔視窗）。
+
+**元素參照要用剛查到的**：用 `find`／`read_page` 取得 ref 後，點擊一律用剛回傳的 ref，不要憑記憶或推算 ref 編號；用錯 ref 會點到別的控制項（例如取消「允許自動新增章節／地點」或預覽靜音），點錯後要回查並還原。
+
 ## 狀態與避免重複
 
 `youtube-publish-state.json` 至少包含批次 ID、channel ID、batch_upload_date（台灣日期）、更新時間與每支以下欄位：
@@ -38,6 +51,7 @@
   "subtitles": "pending",
   "thumbnail": "pending",
   "related_video": "pending",
+  "pinned_comment": {"status": "pending", "text": null},
   "error": null
 }
 ```

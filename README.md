@@ -3,7 +3,11 @@
 > 以案例式、生活化和可跟做的教學結構，規劃與製作「黑熊老師的自然教室」或「AI 觀測站（AI Watch）」影片。使用獨立的頻道設定檔管理受眾、選題、查證、語氣與品牌影音。
 > A channel-aware YouTube production skill for Black Bear Teacher's Nature Classroom and AI Watch.
 
-**Version:** 2.46.0（2026-12-09）
+**Version:** 2.48.0（2026-12-09）
+
+## 2.48.0：上架一次做完四支置頂留言、臉書與 LINE 主片介紹
+
+`youtube-publish` 的預設範圍改為：四支影片都置頂留言（Shorts 排程中不能留言，公開當晚 20:05 由提醒補做）、Facebook 主片與 Shorts 宣傳文、三支 Facebook Reels 排程（開啟 AI 標示、上傳繁中字幕），以及把主影片介紹（只有主影片）傳到 LINE「無敵備份區」。另記錄大檔案分段上傳（瀏覽器單次上傳上限）與 Facebook 操作注意事項。
 
 ## 2.46.0：成片逐段與科學動畫驗收
 
