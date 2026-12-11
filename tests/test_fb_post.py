@@ -33,7 +33,7 @@ class FacebookPostTests(unittest.TestCase):
                     self.assertNotIn('黑熊老師', page)
                 self.run_cli(project, *args, '--url', 'https://youtu.be/example')
                 self.assertEqual(source.read_text(encoding='utf-8'), original)
-                self.assertIn('https://youtu.be/example',
+                self.assertIn('https://www.youtube.com/watch?v=example',
                               (folder / '臉書文_中文_含連結.txt').read_text(encoding='utf-8'))
                 self.assertFalse((folder / '臉書文_英文_含連結.txt').exists())
                 updated = (folder / 'facebook-post.html').read_text(encoding='utf-8')
@@ -52,7 +52,7 @@ class FacebookPostTests(unittest.TestCase):
             self.assertEqual(source.read_text(encoding='utf-8'), 'Watch [YouTube link]')
             for suffix in ['', '_2']:
                 exported = folder / f'臉書文_英文_含連結{suffix}.txt'
-                self.assertEqual(exported.read_text(encoding='utf-8').strip(), 'Watch https://youtu.be/example')
+                self.assertEqual(exported.read_text(encoding='utf-8').strip(), 'Watch https://www.youtube.com/watch?v=example')
             self.assertNotIn('黑熊老師', (folder / 'facebook-post.html').read_text(encoding='utf-8'))
 
     def test_shorts_new_layout_long_url_and_portrait_cover(self):
@@ -66,10 +66,11 @@ class FacebookPostTests(unittest.TestCase):
             self.run_cli(project, '--channel', 'ai-watch')
             page = (folder / 'facebook-post.html').read_text(encoding='utf-8')
             self.assertIn('臉書分享圖_1080x1350.png', page)
-            self.run_cli(project, '--channel', 'ai-watch', '--url', 'https://youtu.be/short', '--long-url', 'https://youtu.be/long')
+            self.run_cli(project, '--channel', 'ai-watch', '--url', 'https://youtube.com/shorts/shortID1', '--long-url', 'https://youtu.be/longID22')
             out = (folder / '臉書文_中文_含連結.txt').read_text(encoding='utf-8')
-            self.assertIn('https://youtu.be/short', out)
-            self.assertIn('https://youtu.be/long', out)
+            self.assertIn('https://www.youtube.com/watch?v=shortID1', out)
+            self.assertNotIn('shorts/', out)
+            self.assertIn('https://www.youtube.com/watch?v=longID22', out)
             self.assertNotIn('【長片連結】', out)
             self.assertEqual((folder / '臉書文_中文.txt').read_text(encoding='utf-8'), original)
 

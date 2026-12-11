@@ -10,7 +10,7 @@
 --long-url：Shorts 文案導回長片用，把【長片連結】／[Full video link] 換成長片網址（可與 --url 一起用）
 分享圖：橫式 臉書分享圖_1200x630.png 或直式 臉書分享圖_1080x1350.png（Shorts 用）擇一，有就顯示在複製頁
 """
-import argparse, html, os, sys
+import argparse, html, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
 
 PAGE = """<!DOCTYPE html>
@@ -84,12 +84,24 @@ def free_path(p):
     return p
 
 
+def full_url(u):
+    """2026-12-11 使用者規定：不用短網址（Facebook 會封鎖）。
+    youtu.be/ID、youtube.com/shorts/ID 自動改成 https://www.youtube.com/watch?v=ID；其他短網址直接拒絕。"""
+    if not u: return u
+    m = re.search(r"(?:youtu\.be/|youtube\.com/shorts/)([A-Za-z0-9_-]{6,})", u)
+    if m: return "https://www.youtube.com/watch?v=" + m.group(1)
+    if re.search(r"tinyurl\.com|bit\.ly|reurl\.cc|lihi\d*\.|goo\.gl|t\.co/", u, re.I):
+        sys.exit("不用短網址（Facebook 會封鎖）：請改用 https://www.youtube.com/watch?v=<影片ID> → " + u)
+    return u
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("project"); ap.add_argument("--title", default=None); ap.add_argument("--url", default=None)
     ap.add_argument("--long-url", default=None, help="Shorts 文案中長片連結佔位字的替換網址")
     ap.add_argument("--channel", choices=["blackbear-science", "ai-watch"], default=None,
                     help="複製頁的頻道識別；未指定時使用中性頁尾")
     a = ap.parse_args()
+    a.url, a.long_url = full_url(a.url), full_url(a.long_url)
     root = os.path.abspath(a.project)
     d = os.path.join(root, "製作後", "臉書宣傳")
     if not os.path.isdir(d) and os.path.isdir(os.path.join(root, "3_製作後", "臉書宣傳")):

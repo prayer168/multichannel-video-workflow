@@ -7,6 +7,16 @@ import sys
 from pathlib import Path
 
 HEADINGS = ("YouTube 標題", "說明欄", "標記 Tags", "置頂留言")
+# 2026-12-11 user rule: no short links anywhere; use https://www.youtube.com/watch?v=<ID>.
+SHORT_LINK = re.compile(
+    r"(?:tinyurl\.com|bit\.ly|reurl\.cc|lihi\d*\.(?:cc|com)|goo\.gl|t\.co/|"
+    r"youtu\.be/|youtube\.com/shorts/)",
+    re.I,
+)
+
+
+def short_links(text):
+    return sorted({m.group(0).lower() for m in SHORT_LINK.finditer(text)})
 
 
 def inspect(manifest_path):
@@ -110,6 +120,9 @@ def inspect(manifest_path):
                 errors.append(f"{label}: unresolved placeholder in description")
             if "{{LONG_VIDEO_URL}}" in description:
                 warnings.append(f"{label}: resolve LONG_VIDEO_URL after publishing long video, before publishing this Short")
+            found = short_links(text)
+            if found:
+                errors.append(f"{label}: short link not allowed ({', '.join(found)}); use https://www.youtube.com/watch?v=<ID>")
             report["title"] = title
         if item.get("thumbnail"):
             file_path(item["thumbnail"], f"{label}.thumbnail")
@@ -132,8 +145,17 @@ def inspect(manifest_path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("manifest", type=Path)
+    parser.add_argument("manifest", type=Path, nargs="?")
+    parser.add_argument("--check-links", type=Path, nargs="+", metavar="TEXT_FILE",
+                        help="only scan text files (Facebook/Reels/LINE copy) for short links")
     args = parser.parse_args()
+    if args.check_links:
+        bad = {str(p): short_links(p.read_text(encoding="utf-8-sig")) for p in args.check_links}
+        bad = {k: v for k, v in bad.items() if v}
+        print(json.dumps({"ok": not bad, "short_links": bad}, ensure_ascii=False, indent=2))
+        return 0 if not bad else 1
+    if not args.manifest:
+        parser.error("manifest is required unless --check-links is used")
     try:
         result = inspect(args.manifest)
     except (OSError, ValueError, TypeError) as exc:

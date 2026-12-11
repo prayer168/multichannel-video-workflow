@@ -90,6 +90,20 @@ class PublishScopeTests(unittest.TestCase):
         (self.root / "other.mp4").write_bytes(b"long")
         self.assertFalse(self.inspect()["ok"])
 
+    def test_short_links_rejected(self):
+        self.manifest["items"] = [self.item("long", "long")]
+        for link in ("https://youtube.com/shorts/abcDEF12345", "https://youtu.be/abcDEF12345",
+                     "https://tinyurl.com/x1"):
+            (self.root / "copy.txt").write_text(
+                f"【YouTube 標題】\nExample\n【說明欄】\n短片：{link}\n", encoding="utf-8")
+            result = self.inspect()
+            self.assertFalse(result["ok"], link)
+            self.assertIn("short link", " ".join(result["errors"]))
+        (self.root / "copy.txt").write_text(
+            "【YouTube 標題】\nExample\n【說明欄】\n完整版：https://www.youtube.com/watch?v=abcDEF12345\n",
+            encoding="utf-8")
+        self.assertTrue(self.inspect()["ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

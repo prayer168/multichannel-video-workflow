@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.50.0] - 2026-12-11
+依使用者指示（2026-12-11）：Facebook 會封鎖短網址，**一律不用短網址**。
+- `SKILL.md`、`youtube-publish/SKILL.md`、`youtube-publish/references/facebook-post-safety.md`：原「不使用 TinyURL」擴大為所有短網址，包含 `youtube.com/shorts/…`、`youtu.be/…`；所有文案（說明欄、置頂留言、臉書文、Reels、LINE）一律放 `https://www.youtube.com/watch?v=<影片ID>`，Shorts 也一樣；已排程貼文出現短網址要改掉。
+- `youtube-publish/scripts/preflight.py`：上架文案含短網址列為錯誤；新增 `--check-links <文字檔…>`，發臉書文前檢查。
+- `scripts/fb_post.py`：`--url`／`--long-url` 的 youtu.be 與 shorts 網址自動改成完整 watch 網址，其他短網址直接拒絕。
+- 測試：`tests/test_youtube_publish_preflight.py` 新增短網址案例，`tests/test_fb_post.py` 改驗完整網址。
+
 ## [2.49.1] - 2026-12-10
 - `youtube-publish/SKILL.md`：Shorts 置頂留言的補做提醒從公開日 20:05 改為 20:40。《消失的冬天》Shorts 1 於 20:00 公開後，Studio 顯示留言開啟，但 Shorts 頁面到 20:05 仍是「留言功能已停用」，20:38 才開放。新增處理方式：仍停用時不改影片設定，等 30 分鐘再試，第二次仍停用就回報使用者。
 

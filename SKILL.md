@@ -5,7 +5,7 @@ description: 規劃、製作及上架「黑熊老師的自然教室」與「AI �
 
 # 多頻道影片企劃與製作技能
 
-目前版本：2.49.1（2026-12-10）。Shorts 置頂留言提醒改在公開日 20:40（公開後約 30 分鐘留言才開放），見 `youtube-publish/SKILL.md`。2.49.0：**跨鏡旁白驗收**：實際核對剪接前後完整語句；辨識漏字與波形相似度均不可單獨證明漏句或內容，見 `references/science-animation-physics.md`。2.48.0（2026-12-09）：**上架一次做完**：`youtube-publish` 預設包含四支置頂留言（Shorts 公開當晚 20:05 補做）、Facebook 宣傳文、三支 Reels 排程（開 AI 標示、上傳繁中字幕），並把主影片介紹傳到 LINE「無敵備份區」；大檔案改用分段上傳。見 `youtube-publish/SKILL.md`。2.47.0（2026-12-09）：**科學動畫要畫出過程、物理要正確**：風畫成沿速度場流動的流線（不用直線箭頭），高壓順時針外流、遇島繞行、遇山沿坡上升；地球真實貼圖自轉、亮面朝太陽；手電筒用 3D 光錐算光斑；影子背向太陽、L=h·cotθ；日記與紀錄表用手寫字與原子筆跟著旁白圈選、填寫；改動科學元件後跑 `scripts/build/physics_checks.mjs`；旁白分句改用 `scripts/build/asr_align_lines.py` 語音辨識對齊。見 `references/science-animation-physics.md`。2.46.0：**長片節拍與可修訂的前製**：自然教室 15–18 分鐘長片依 `references/longform-beat-sheet.md`。開場招呼放在三拍之後，不放第一句；「考考你」改為建議；「黑熊觀察任務」在片尾口說並寫進說明欄；固定結語保留。這四項不套用到 Shorts。成效復盤只記 YouTube 工作室匯出或老師授權的唯讀 Analytics，不預填基準數字。科普前製子技能升為 V1.4.0：已簽核階段可以帶版本註記重簽，靜默改檔仍會擋下。版本歷史（2.44.0 到 2.6.0 的敘述）完整保留在 `CHANGELOG.md`，本檔只留現行規則。
+目前版本：2.50.0（2026-12-11）。**一律不用短網址**：所有文案只放 `https://www.youtube.com/watch?v=<影片ID>`，Shorts 也不用 `youtube.com/shorts/…`（Facebook 會封鎖），見第 5 節與 `youtube-publish/SKILL.md`。2.49.1：Shorts 置頂留言提醒改在公開日 20:40（公開後約 30 分鐘留言才開放），見 `youtube-publish/SKILL.md`。2.49.0：**跨鏡旁白驗收**：實際核對剪接前後完整語句；辨識漏字與波形相似度均不可單獨證明漏句或內容，見 `references/science-animation-physics.md`。2.48.0（2026-12-09）：**上架一次做完**：`youtube-publish` 預設包含四支置頂留言（Shorts 公開當晚 20:05 補做）、Facebook 宣傳文、三支 Reels 排程（開 AI 標示、上傳繁中字幕），並把主影片介紹傳到 LINE「無敵備份區」；大檔案改用分段上傳。見 `youtube-publish/SKILL.md`。2.47.0（2026-12-09）：**科學動畫要畫出過程、物理要正確**：風畫成沿速度場流動的流線（不用直線箭頭），高壓順時針外流、遇島繞行、遇山沿坡上升；地球真實貼圖自轉、亮面朝太陽；手電筒用 3D 光錐算光斑；影子背向太陽、L=h·cotθ；日記與紀錄表用手寫字與原子筆跟著旁白圈選、填寫；改動科學元件後跑 `scripts/build/physics_checks.mjs`；旁白分句改用 `scripts/build/asr_align_lines.py` 語音辨識對齊。見 `references/science-animation-physics.md`。2.46.0：**長片節拍與可修訂的前製**：自然教室 15–18 分鐘長片依 `references/longform-beat-sheet.md`。開場招呼放在三拍之後，不放第一句；「考考你」改為建議；「黑熊觀察任務」在片尾口說並寫進說明欄；固定結語保留。這四項不套用到 Shorts。成效復盤只記 YouTube 工作室匯出或老師授權的唯讀 Analytics，不預填基準數字。科普前製子技能升為 V1.4.0：已簽核階段可以帶版本註記重簽，靜默改檔仍會擋下。版本歷史（2.44.0 到 2.6.0 的敘述）完整保留在 `CHANGELOG.md`，本檔只留現行規則。
 
 已核定片尾：AI Watch 四種主題片尾與自然教室熊掌片尾的正式路徑、來源及核定範圍見 `assets/brand-approved/v1/README.md`。其他獨立品牌資產依各頻道設定檔判定，不由片尾核定推導。
 
@@ -157,7 +157,7 @@ description: 規劃、製作及上架「黑熊老師的自然教室」與「AI �
 - 標籤：主要與次要關鍵字、工具名的中英文、簡體寫法、常見錯字，總長 500 字元以內
 - 英文標題與英文說明欄摘要依需求提供；置頂留言（重點＋提示詞連結＋一個問題）
 - 禁止關鍵字堆疊與誤導性標題
-- **不使用 TinyURL 短網址**（2026-11-19 使用者指定）：YouTube 說明欄、置頂留言、臉書文、Reels、LINE 分享等所有文案一律放原始完整網址（例如 `https://www.youtube.com/watch?v=…`），其他第三方短網址也不用；既有文案出現 tinyurl.com 時改回原網址。
+- **一律不用短網址**（2026-11-19 使用者指定，2026-12-11 擴大）：YouTube 說明欄、置頂留言、臉書文、Reels、LINE 分享等所有文案，一律放完整的 `https://www.youtube.com/watch?v=<影片ID>`，Shorts 也一樣。不用 `youtube.com/shorts/…`、`youtu.be/…`、TinyURL 或其他第三方短網址：使用者實測 Facebook 會封鎖這類連結。既有文案或已排程貼文出現這些網址時，改成完整 watch 網址；發文前用 `python3 youtube-publish/scripts/preflight.py --check-links <臉書文等文字檔>` 檢查，上架文案則由 `preflight.py` 一併擋下。
 - **每支影片只交付一份 `製作後/上架文案.txt`**，按 `references/project-layout.md` 包含 YouTube 標題、說明欄、標記 Tags、置頂留言；逐字稿另存。舊工具自動產出的 MD／分項 TXT 留在內部工具工作區，合併核對後才正式交付。
 
 ### 6. 配音稿

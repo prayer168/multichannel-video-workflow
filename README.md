@@ -3,7 +3,11 @@
 > 以案例式、生活化和可跟做的教學結構，規劃與製作「黑熊老師的自然教室」或「AI 觀測站（AI Watch）」影片。使用獨立的頻道設定檔管理受眾、選題、查證、語氣與品牌影音。
 > A channel-aware YouTube production skill for Black Bear Teacher's Nature Classroom and AI Watch.
 
-**Version:** 2.49.1（2026-12-10）
+**Version:** 2.50.0（2026-12-11）
+
+## 2.50.0：一律不用短網址
+
+所有文案（YouTube 說明欄、置頂留言、臉書文、Reels、LINE）一律用完整的 `https://www.youtube.com/watch?v=<影片ID>`，Shorts 也一樣；`youtube.com/shorts/…`、`youtu.be/…`、TinyURL 等短網址都不用，Facebook 會封鎖。`preflight.py` 擋下上架文案裡的短網址，新增 `--check-links` 檢查臉書文等文字檔；`fb_post.py` 把 youtu.be 與 shorts 網址自動改成完整網址。
 
 ## 2.49.1：Shorts 置頂留言改在公開後 20:40
 
