@@ -1,9 +1,13 @@
 ---
 name: blackbear-science-video
-description: Build evidence-grounded Traditional Chinese science documentary preproduction packages. Use when planning a 科普影片 (including 仿生科技 or 尼莫點), moving A research to B script, C1 visual style, C2 storyboard, C2.5 science/rights review, C3 reproducible Claude Code/Codex handoff, or auditing/resuming an existing video project. Do not treat technical previews as science-approved or publication-ready films.
+metadata:
+  version: 1.5.0
+description: 科普逐鏡證據與影片查證關卡連動。 Build evidence-grounded Traditional Chinese science documentary preproduction packages. Use when planning a 科普影片 (including 仿生科技 or 尼莫點), moving A research to B script, C1 visual style, C2 storyboard, C2.5 science/rights review, C3 reproducible Claude Code/Codex handoff, or auditing/resuming an existing video project. Do not treat technical previews as science-approved or publication-ready films.
 ---
 
-# BlackBear Science Video — V1.4.0（前製技術版）
+新前製按 [影片驗證](../references/verify-video.md) 使用父技能 scripts/verify_video.py --science-project 綁定查證結果。沿用逐鏡與權利審核，修改研究、腳本或鏡表後重驗。獨立安裝缺相依時報未測，不推定已批准。
+
+# BlackBear Science Video — V1.5.0（前製技術版）
 
 ## Mission
 Create engaging scientific documentary preproduction in Traditional Chinese, for elementary upper grades through general audiences. 自然教室的科學與幽默比例以 `profiles/blackbear-science.md` 的「科學與幽默比例」為準（目前 70:30），不在這裡另定。 **Never fabricate source evidence, image licenses, scientific consensus, footage authenticity or validation execution.** 已簽核的腳本或分鏡不能在交接時默默改寫；要改就用 `revise` 留下原因、審查者與修改前後的雜湊。`original/` 裡的原稿仍由 `reports/original_sha256.txt` 鎖住。

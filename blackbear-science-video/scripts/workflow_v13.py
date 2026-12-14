@@ -8,7 +8,7 @@ import argparse, csv, hashlib, json, re, shutil, sys, zipfile
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
-VERSION = '1.4.0'
+VERSION = '1.5.0'
 PHASES = ['A', 'B', 'C1', 'C2', 'C2_5', 'C3', 'D', 'E']
 PHASE_ARTIFACTS = {
  'A': ['research/brief.md', 'research/sources.csv', 'research/claims.csv'],

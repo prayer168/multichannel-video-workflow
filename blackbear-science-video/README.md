@@ -1,4 +1,6 @@
-# BlackBear Science Video Skill V1.4.0
+# BlackBear Science Video Skill V1.5.0
+
+1.5.0（2026-12-14） 科普逐鏡證據與影片查證關卡連動。新前製按 [影片驗證](../references/verify-video.md) 使用父技能 scripts/verify_video.py --science-project 綁定查證結果。沿用逐鏡與權利審核，修改研究、腳本或鏡表後重驗。獨立安裝缺相依時報未測，不推定已批准。
 
 **Release scope:** stable science documentary **preproduction A–C3 + offline technical POC**. Claude Code/Codex external CLI execution and published video D/E approval remain unverified/blocked. See `V13_TEST_REPORT.md`.
 

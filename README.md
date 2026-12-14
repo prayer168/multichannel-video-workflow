@@ -1,9 +1,11 @@
 # multichannel-video-workflow
 
+2.52.0（2026-12-14） 整合 Verify Content 逐鏡查證與八關驗收。每次製片依 [跨頻道驗證](references/verify-video.md) 自動調用 Verify Content，沿用既有固定設定、審片與發布權限。
+
 > 以案例式、生活化和可跟做的教學結構，規劃與製作「黑熊老師的自然教室」或「AI 觀測站（AI Watch）」影片。使用獨立的頻道設定檔管理受眾、選題、查證、語氣與品牌影音。
 > A channel-aware YouTube production skill for Black Bear Teacher's Nature Classroom and AI Watch.
 
-**Version:** 2.51.0（2026-12-14）
+**Version:** 2.52.0（2026-12-14）
 
 ## 2.51.0：6+1 視角聯合審片、紅綠燈改片權限、永久智能素材庫與品味沉澱
 
@@ -503,6 +505,7 @@ git clone https://github.com/prayer168/multichannel-video-workflow.git ~/.claude
 
 | 版本 | 日期 | 重點 |
 |------|------|------|
+| 2.52.0 | 2026-12-14 | Verify Content 3.2、G1–G8、科普簽核連動與複驗 |
 | 2.51.0 | 2026-12-14 | 6+1 視角聯合審片、`tech_qc.py` 毫秒級硬檢、紅綠燈自動改片與備份、`asset_library.py` 跨專案永久素材庫、呼吸感與品味沉澱 |
 | 2.50.0 | 2026-12-11 | 所有文案一律使用完整 watch 網址，禁用短網址與 `/shorts/` 連結 |
 | 2.49.0 | 2026-12-10 | 跨鏡旁白、辨識與波形證據判讀；修復後逐支複驗 |

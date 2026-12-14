@@ -305,6 +305,12 @@ def audit(project, gate='handoff'):
                 except Exception:
                     issue('BLOCKER', 'RELEASE_EVIDENCE_INVALID', 'Unreadable release evidence')
         stats.update({'mode': 'GENERIC_V13', 'shots': len(shots), 'sources': len(sources), 'claims': len(claims), 'missing_prompts': missing_prompt, 'science_pending_links': claims_pending, 'missing_assets': missing_asset, 'rights_pending': rights_pending})
+    if (project/'verification/current.json').exists():
+        try:
+            from science_review import check
+            check(project,gate)
+        except Exception as exc:
+            issue('BLOCKER','CONTENT_REVIEW_REQUIRED',str(exc))
     stats['original_files_locked'] = len(locked)
     status = 'BLOCKED' if blocks else 'PASS_WITH_WARNINGS' if warns else 'PASS'
     return {
