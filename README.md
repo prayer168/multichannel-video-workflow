@@ -3,7 +3,14 @@
 > 以案例式、生活化和可跟做的教學結構，規劃與製作「黑熊老師的自然教室」或「AI 觀測站（AI Watch）」影片。使用獨立的頻道設定檔管理受眾、選題、查證、語氣與品牌影音。
 > A channel-aware YouTube production skill for Black Bear Teacher's Nature Classroom and AI Watch.
 
-**Version:** 2.50.0（2026-12-11）
+**Version:** 2.51.0（2026-12-14）
+
+## 2.51.0：6+1 視角聯合審片、紅綠燈改片權限、永久智能素材庫與品味沉澱
+
+- **毫秒級技術質檢與 6+1 視角審片**：新增 `scripts/build/tech_qc.py`（單幀黑屏 `blackdetect=d=0`、無聲定格 `freezedetect+silencedetect`、`ebur128` 響度與真峰值、異常／切點／大字高密度審片抽幀），並在 [成片逐段與科學動畫驗收](references/finished-video-quality-review.md) 新增 6+1 視角聯合審片清單（導演／剪輯師／音頻師／校對員／觀眾／技術質檢員，自然教室加掛「科學物理審核員」）。
+- **紅綠燈自動改片與改前備份**：確立 🟢 綠燈直接修（改前自動備份至 `_backup/`、改後必複驗）、🟡 黃燈先出小樣確認再換、🔴 紅燈絕對禁碰（科學事實、已定稿口播、核定聲線與授權角標一律由使用者拍板）。
+- **跨專案永久智能素材庫**：新增 `scripts/asset_library.py`（`scan`／`annotate`／`search`／`html`），建立可檢索 JSON 索引與離線 HTML 總覽，直接對接 `T0/T1/T2` 權利分級與雙頻道設定（見 [真實底圖＋程式動態層分工](references/real-base-motion-layers.md)）。
+- **語意呼吸感與品味沉澱**：[長片逐章製作與審片修正](references/chapter-production-loop.md) 補上 `[停頓 Xs：懸念]` 留白保護與提示音不搶拍規則；[成效與復盤範本](references/02_成效與復盤.template.md) 新增「審片回饋與剪輯品味沉澱」表（經使用者確認才回寫全域規則）。
 
 ## 2.50.0：一律不用短網址
 
@@ -484,6 +491,10 @@ git clone https://github.com/prayer168/multichannel-video-workflow.git ~/.claude
 
 ## 最近更新
 
+- **2.51.0（2026-12-14）**：6+1 視角聯合審片、`tech_qc.py` 毫秒級硬檢（單幀黑屏／無聲定格／響度）、紅綠燈改片權限與自動備份、`asset_library.py` 跨專案永久智能素材庫、呼吸感停頓與品味沉澱表。
+
+- **2.50.0（2026-12-11）**：所有文案一律使用完整 YouTube watch 網址，禁用短網址與 `/shorts/` 網址。
+
 - **2.49.0（2026-12-10）**：跨鏡句尾、辨識結果與波形證據判讀，修復後逐支複驗。
 
 - **2.46.0（2026-12-09）**：逐段成片、科學動畫、Shorts 手機可讀性與字幕驗收；未測項不可冒稱通過。
@@ -492,6 +503,8 @@ git clone https://github.com/prayer168/multichannel-video-workflow.git ~/.claude
 
 | 版本 | 日期 | 重點 |
 |------|------|------|
+| 2.51.0 | 2026-12-14 | 6+1 視角聯合審片、`tech_qc.py` 毫秒級硬檢、紅綠燈自動改片與備份、`asset_library.py` 跨專案永久素材庫、呼吸感與品味沉澱 |
+| 2.50.0 | 2026-12-11 | 所有文案一律使用完整 watch 網址，禁用短網址與 `/shorts/` 連結 |
 | 2.49.0 | 2026-12-10 | 跨鏡旁白、辨識與波形證據判讀；修復後逐支複驗 |
 | 2.46.0 | 2026-12-09 | 成片逐段、科學動畫、字幕斷句及 Shorts 手機可讀性驗收 |
 | 2.45.0 | 2026-12-06 | 15–18 分鐘節拍表、固定元素裁定、成效復盤範本、V1.4 修訂重簽。不預填觀眾數據 |

@@ -72,3 +72,20 @@
 ```
 
 找不到合用的真實素材時，先回報「沒有」，說明缺哪一鏡、試過哪些來源，之後才調用 Codex API 生成示意圖；不要跳過回報直接生成，也不要自行改用程式畫的地景。真實素材換不到原主體時（例如和平號 2001 年重返沒有可商用解體影像），可改用同類事件的真實畫面（如 NASA DC-8 拍的 ATV-1 重返），畫面標「實拍：○○，非△△」。物種照片若不是在影片所指的地點拍的，圖卡要標拍攝地（例如「實拍・臺北」），不冒充現場。
+
+## 永久智能素材庫（跨專案複用，2.51.0）
+
+已查證且通過權利分級（`T0`／`T1`／`T2`）的實拍、錄屏、地圖與動態素材，可用 `scripts/asset_library.py` 建立跨專案可檢索的永久素材庫，分鏡找畫面時優先複用真實素材：
+
+```powershell
+# 1. 掃描共用素材資料夾並建立索引（不覆蓋已填描述）
+python scripts/asset_library.py scan <素材資料夾> --index <library_index.json> --channel <blackbear-science|ai-watch|shared> --tier T0
+# 2. 實際檢視畫面後補上真實描述、動作與使用限制（不可抄檔名充當描述）
+python scripts/asset_library.py annotate --index <library_index.json> --id <id或檔名> --desc "實際畫面描述" --tags "標籤1,標籤2" --restrictions "使用限制"
+# 3. 依口播關鍵字檢索可用素材
+python scripts/asset_library.py search --index <library_index.json> "關鍵字" --channel ai-watch
+# 4. 產出離線可篩選 HTML 總覽頁
+python scripts/asset_library.py html --index <library_index.json> --out <index.html>
+```
+
+複用素材時仍須遵守該筆紀錄的 `restrictions`（例如「含作者本機介面，僅本期使用」或「示意動畫，複用須加示意角標」）與 `rights-tiered-review.md` 分級規則。

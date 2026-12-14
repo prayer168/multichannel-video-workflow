@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.51.0] - 2026-12-14
+依使用者核定之三階段升級計畫（整合自審片工程化、紅綠燈權限、跨專案素材庫與品味沉澱）：
+- **階段一（技術質檢與紅綠燈審片）**：
+  - 新增 `scripts/build/tech_qc.py`：以 FFmpeg 執行單幀黑屏偵測（`blackdetect=d=0` 抓 33ms 單幀黑屏）、畫面定格與靜音交集偵測（`freezedetect`＋`silencedetect`）、響度與真峰值檢查（`ebur128=peak=true`），支援異常段／切點前後各 3 幀／大字秒數高密度抽幀，輸出 JSON 與 6+1 視角聯合審片清單 Markdown。
+  - 更新 `references/finished-video-quality-review.md`：加入 6+1 視角聯合審片清單（導演、剪輯師、音頻師、校對員、觀眾、技術質檢員，自然教室加掛第 7 視角「科學物理審核員」）與 🟢／🟡／🔴 紅綠燈改片權限表＋改前自動備份至 `_backup/` 規範。
+- **階段二（跨專案永久智能素材庫）**：
+  - 新增 `scripts/asset_library.py`：提供 `scan`、`annotate`、`search`、`html` 四個子指令，建立可跨專案複用的真實素材 JSON 索引與離線可篩選 HTML 總覽，整合雙頻道標記與 `rights-tiered-review.md` 的 T0/T1/T2 權利分級與使用限制，並強制區分 `needs_description` 與 `ready`。
+  - 更新 `references/real-base-motion-layers.md` 接入永久智能素材庫指令與複用限制規範。
+- **階段三（語意呼吸感與品味沉澱）**：
+  - 更新 `references/chapter-production-loop.md`：明確規範 `[停頓 Xs：懸念]` 刻意留白不可被靜音裁切誤刪，且提示音／轉場音／卡點音不得早於對應口播字或畫面出現。
+  - 更新 `references/02_成效與復盤.template.md`：新增「審片回饋與剪輯品味沉澱」對照表，結案時整理改前／改後規則草案，須經使用者確認後才回寫至頻道設定檔或風格指南。
+- 同步更新 `VERSION`、`SKILL.md`、`README.md`、`CHANGELOG.md`。
+
 ## [2.50.0] - 2026-12-11
 依使用者指示（2026-12-11）：Facebook 會封鎖短網址，**一律不用短網址**。
 - `SKILL.md`、`youtube-publish/SKILL.md`、`youtube-publish/references/facebook-post-safety.md`：原「不使用 TinyURL」擴大為所有短網址，包含 `youtube.com/shorts/…`、`youtu.be/…`；所有文案（說明欄、置頂留言、臉書文、Reels、LINE）一律放 `https://www.youtube.com/watch?v=<影片ID>`，Shorts 也一樣；已排程貼文出現短網址要改掉。
