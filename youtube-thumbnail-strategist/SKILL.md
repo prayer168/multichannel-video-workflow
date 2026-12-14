@@ -1,5 +1,7 @@
 ---
 name: youtube-thumbnail-strategist
+metadata:
+  version: 2.0.0
 description: 為黑熊老師的自然教室與 AI 觀測站製作成片後的全部縮圖：主影片 YouTube 縮圖三款候選、三支 Shorts 封面，以及主片與各支 Shorts 的 Facebook 分享圖，一律交由 Codex 調用 Images 2.6 生成，並驗收後交接上架。
 ---
 

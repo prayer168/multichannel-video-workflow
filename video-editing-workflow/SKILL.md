@@ -1,5 +1,7 @@
 ---
 name: video-editing-workflow
+metadata:
+  version: 1.0.0
 description: 規劃、剪輯及驗收 YouTube、教學與 AI 影片。使用者要求整理大量素材、AI 協助剪輯、DaVinci Resolve／MCP、Remotion 程式動畫、生成式影片鏡頭組接、旁白與畫面對齊、聲音混音、剪輯時間軸或成片品質檢查時使用。可獨立使用，也可搭配 multichannel-video-workflow 接收影片企劃、分鏡、品牌及素材交接資料。
 ---
 

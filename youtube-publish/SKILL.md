@@ -1,5 +1,7 @@
 ---
 name: youtube-publish
+metadata:
+  version: 1.0.0
 description: 將正式影片、文案、縮圖與字幕發布到 YouTube，支援單支主片、僅 Shorts 或完整批次，預設處理置頂留言、Facebook 宣傳貼文及對應 Shorts 的 Facebook Reels 排程。
 ---
 

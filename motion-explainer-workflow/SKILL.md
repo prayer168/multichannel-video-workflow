@@ -1,5 +1,7 @@
 ---
 name: motion-explainer-workflow
+metadata:
+  version: 0.10.0
 description: 旁白定稿後，把「黑熊老師的自然教室」或「AI 觀測站」影片做成動態圖文（紙張畫布加虛擬攝影機、卡片與標註動效、資訊圖表、逐格揭示）的技能：定調風格卡與鎖定清單、委派任務卡、真實素材比例、靜幀條審片與第三方看片，並以 Remotion 或 HyperFrames 渲染。使用者要求動態圖文、程式動畫解說片、Remotion／HyperFrames／Motion Showreel 畫面、風格卡、靜幀條、三停點（需求確認→風格幀→匯出前）、工作區預覽、成片硬指標驗收或實證比例檢查時使用。選題、腳本、配音、品牌與上架仍由 multichannel-video-workflow 負責；實拍素材剪輯由 video-editing-workflow 負責。
 ---
 
