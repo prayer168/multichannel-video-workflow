@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.54.1 — 2026-12-16
+
+依使用者指示，把「清除爆音」寫進技能。
+- `scripts/build/narration_noise_check.py`：新增「檔尾中繼資料爆音」，依 C2PA 標記的起訖位元組精準切除，緊貼人聲也抓得到；新增只列出不自動修的「疑似滿刻度雜訊」；新增 `--strict` 與修後自動複檢。
+- `scripts/build/make_narration.py`、`gemini_tts.py`、`build.py`：寫檔前先拿掉標記。
+- `scripts/hud3d/mix.py`：旁白還有可修雜音就停止混音。
+- `references/fixed-settings.md`、`hud3d-motion.md`、`chapter-production-loop.md`、`SKILL.md`：列為必做。
+- `tests/test_narration_metadata.py`：4 項測試。
+
 ## 2.54.0 — 2026-12-15
 
 依使用者指示，把《Muse 可以放心用嗎？》的做法加入技能。

@@ -84,7 +84,8 @@ def gemini_scene(text, style, voice, model, key):
     part = resp["candidates"][0]["content"]["parts"][0]["inlineData"]
     # 註：有時資料前面帶 WAV 標頭、或頭尾有非語音的位元組，會變成喀聲／滿格雜訊 → 在 clean_tts() 清掉
     rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "")).group(1)) if "rate=" in part.get("mimeType", "") else 24000
-    return base64.b64decode(part["data"]), rate
+    import narration_noise_check as nnc                          # 去掉混在聲音裡的 C2PA 標記（2.54.1）
+    return nnc.strip_metadata(base64.b64decode(part["data"])), rate
 
 
 def scene_files(scene_dir, titles):

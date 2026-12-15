@@ -42,6 +42,7 @@
 | 3 代表預覽 | 約 30 秒，含一段純動畫和一段真實截圖 | 使用者確認 |
 | 4 旁白 | 使用者雙擊 `make_narration.bat` 一次產生全片 | 使用者回覆「配音好了」 |
 | 5 逐字對時 | `python scripts/hud3d/align_narration.py 旁白資料.json 配音 專案` | 每組對上 80% 以上 |
+| 5b 清除爆音 | `narration_noise_check.py <配音.wav> --fix <新檔.wav> --strict`，原始檔與旁白總軌都跑（見 fixed-settings.md 第一節） | 可修的雜音 0 處；`mix.py` 未通過會停止 |
 | 6 聲線檢查 | `voice_consistency_check.py 旁白.wav --timing con.json` | 列出要人工聽的時間點 |
 | 7 寫場景 | 複製 `scripts/hud3d/` 到專案，從 `scenes.template.js` 開始 | — |
 | 8 抽格 | `capture.py 專案 stills S03 8`，逐幕看完再輸出 | 第六節全過 |
@@ -71,6 +72,7 @@
 
 ## 六、抽格驗收
 
+- [ ] 每段配音的接縫沒有爆音，`narration_noise_check.py --strict` 通過
 - [ ] 每句旁白都有對應畫面，關鍵詞落點誤差在 0.3 秒內
 - [ ] 截圖文字清楚、螢光筆對準要強調的字、來源與日期正確
 - [ ] 沒有黑色方塊、出框標籤、互相遮住的文字

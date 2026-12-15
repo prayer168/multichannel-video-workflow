@@ -125,7 +125,7 @@ def request(text, key):
         time.sleep(WAIT)
     part = resp["candidates"][0]["content"]["parts"][0]["inlineData"]
     m = re.search(r"rate=(\d+)", part.get("mimeType", ""))
-    pcm = base64.b64decode(part["data"])
+    pcm = nnc.strip_metadata(base64.b64decode(part["data"]))      # 去掉混在聲音裡的 C2PA 標記（2.54.1）
     if pcm[:4] == b"RIFF":
         pcm = pcm[44:]
     return pcm, int(m.group(1)) if m else 24000

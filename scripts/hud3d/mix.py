@@ -33,6 +33,9 @@ def rd(p):
 def main():
     a=argparse.ArgumentParser();a.add_argument('proj');a.add_argument('--bgm');a.add_argument('--intro');a.add_argument('--outro');a.add_argument('--bgm-lufs',type=float,default=-33);a.add_argument('--sfx',type=float,default=1.0);a=a.parse_args()
     P=lambda f:os.path.join(a.proj,f);TL=json.load(open(P('tl.json'),encoding='utf-8'));ks=list(TL);end=TL[ks[-1]]['start']+TL[ks[-1]]['dur'];st=TL[ks[0]]['start']
+    sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','build'));import narration_noise_check as nnc
+    yy,ys=sf.read(P('narr.wav'),always_2d=True);bad=[e for e in nnc.analyse(yy.mean(1),ys)[0] if e['kind'] in nnc.FIXABLE+(nnc.SUSPECT,)]
+    if bad: sys.exit('旁白還有雜音，先執行 narration_noise_check.py --fix 再混音：\n'+'\n'.join(f"  {e['t0']:.2f} 秒 {e['kind']}" for e in bad))
     n=int(round(end*R));nv=rd(P('narr.wav'))[:n];nv=np.pad(nv,((0,n-len(nv)),(0,0)));nv*=10**((-16-float(lufs(P('narr.wav'))['input_i']))/20)
     fx=np.zeros((n,2));c={}
     for s in ks:

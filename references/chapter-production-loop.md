@@ -9,7 +9,7 @@
 2. **整章人聲軌**：照時間軸把配音疊成一軌再跑一次（成片有音樂與音效，不能直接拿成片檢查）：
    `python scripts/build/voice_stem_from_timing.py <timing_full.json> <章節> <remotion/public> 人聲軌.wav`
    `python scripts/build/narration_noise_check.py 人聲軌.wav`
-3. 有「摩擦／爆音」或「句中換氣／擦聲」：先把原檔備份到 `_pre_breath/`，再 `--fix` 寫回，重跑到 **兩類都 0 處**。只做靜音、不剪長度，時間軸不用重排。
+3. 有「檔尾中繼資料爆音」「摩擦／爆音」或「句中換氣／擦聲」（加 `--strict`，未清完會以代碼 2 結束）：先把原檔備份到 `_pre_breath/`，再 `--fix` 寫回，重跑到 **全部 0 處**。只做靜音、不剪長度，時間軸不用重排。
 4. 「其他」類只列出，要確認是不是真的語音（例如句首的「今」、句尾的「嗎」）。
 5. 重新渲染後再用 whisper.cpp 確認每句都在（`narration_word_timing.py` 的 WHISPER_DIR），響度 −14±1.5 LUFS。
 6. **兩類都 0 處才交片、才開始下一章**；交片時在章節變更紀錄寫出抓到幾處、在哪、怎麼修。

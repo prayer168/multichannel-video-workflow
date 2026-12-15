@@ -19,6 +19,12 @@
      多半是吸氣或唇齒擦聲。Gemini 快語速時句間停頓只有約 0.2 秒，換氣緊貼前後的字，tidy() 與第 2 條都抓不到；
      2026-11-25《尼莫點》CH01 使用者聽出。--fix 會把它靜音，但前後各留 30 ms 給字的收尾與起音。
      有音高的輕聲字（句尾「嗎」「了」）列為「其他」不動。
+  7. 2.54.1「檔尾中繼資料爆音」：Gemini 會在音檔後面附一段「AI 產生」標記（C2PA，約 0.16 秒），被當成聲音播出來就是滿刻度爆音，
+     而且緊貼最後一個字，前後沒有安靜段，第 2 條抓不到。改成直接認出標記的起訖位元組，精準切到那一格，人聲一個樣本都不動。
+     另有「滿刻度雜訊」後備判斷：標記已被重新取樣或改過音量時，用「很大聲、相鄰樣本幾乎不相關、持續 0.04 秒以上」認出；
+     這一類只列出、不自動靜音（避免誤刪大聲的ㄙ、ㄕ音），回頭從原始配音檔重做。
+     2026-12-15《Muse 可以放心用嗎？》6 段配音結尾都有，工具回報 0 處，成片後才由使用者聽出。
+--strict：還有任何可修的雜音就以代碼 2 結束，給混音與交片前的關卡使用。
 不改原檔；修正版另存。修完要重跑一次確認「摩擦／爆音」「句中換氣／擦聲」都是 0 處；只做靜音不剪長度，時間軸不變。
 """
 import argparse, json, sys
@@ -26,7 +32,58 @@ import numpy as np
 import soundfile as sf
 
 
-FIXABLE = ("摩擦／爆音", "句中換氣／擦聲")
+META = "檔尾中繼資料爆音"
+SUSPECT = "疑似滿刻度雜訊（請聽）"
+FIXABLE = (META, "摩擦／爆音", "句中換氣／擦聲")
+
+
+def metadata_spans(raw):
+    """在 PCM 位元組裡找 C2PA 標記區塊，回傳 [(起, 訖)]（位元組，含區塊標頭）。"""
+    out, i = [], raw.find(b"C2PA")
+    while i >= 0:
+        if raw[i + 12:i + 16] == b"jumb":
+            end = min(len(raw), i + 8 + int.from_bytes(raw[i + 4:i + 8], "little"))
+            out.append((i, end)); i = raw.find(b"C2PA", end)
+        else:
+            i = raw.find(b"C2PA", i + 4)
+    return out
+
+
+def strip_metadata(raw):
+    """剛從 API 拿到的 PCM／WAV 位元組：拿掉混在聲音裡的 C2PA 標記。寫檔前呼叫。"""
+    for a, b in reversed(metadata_spans(raw)):
+        raw = raw[:a] + raw[b:]
+    return raw
+
+
+def meta_bursts(y, sr, speech_med):
+    """標記造成的爆音：先用位元組精準定位，再用「很大聲＋相鄰樣本不相關」找改過音量或取樣率的殘留。"""
+    ev = []
+    def add(a, b, kind=META):
+        seg = y[a:b]
+        ev.append({"t0": a / sr, "t1": b / sr, "dur": round((b - a) / sr, 3), "kind": kind,
+                   "peak_rel_db": round(float(20 * np.log10(np.sqrt((seg ** 2).mean()) + 1e-9) - speech_med), 1)})
+    raw = np.round(np.clip(y, -1, 32767 / 32768) * 32768).astype("<i2").tobytes()
+    for a, b in metadata_spans(raw):
+        add(a // 2, min(len(y), (b + 1) // 2))
+    lag = max(1, round(sr / 24000)); hop = int(sr * 0.01); n = len(y) // hop; hot = np.zeros(n, bool)
+    for k in range(n):
+        s = y[k * hop:(k + 1) * hop]; p = float((s ** 2).mean())
+        if 10 * np.log10(p + 1e-12) > speech_med + 10 and p > 0:
+            hot[k] = float((s[lag:] * s[:-lag]).mean()) / p < 0.35
+    k = 0
+    while k < n:
+        if not hot[k]:
+            k += 1; continue
+        j = last = k
+        while j < n and j - last <= 6:
+            if hot[j]: last = j
+            j += 1
+        a, b = max(0, k - 1) * hop, min(len(y), (last + 2) * hop)
+        if hot[k:last + 1].sum() >= 4 and not any(a / sr < e["t1"] and b / sr > e["t0"] for e in ev):
+            add(a, b, SUSPECT)
+        k = last + 1
+    return ev
 
 
 def voiced_ratio(seg, sr):
@@ -100,6 +157,8 @@ def analyse(y, sr, min_gap=0.2, rel=-30.0):
         else:
             i += 1
     events += breaths(y, sr, speech_med)
+    meta = meta_bursts(y, sr, speech_med)
+    events = [e for e in events if not any(e["t0"] < m["t1"] + 0.02 and e["t1"] > m["t0"] - 0.02 for m in meta)] + meta
     events.sort(key=lambda e: e["t0"])
     return events, float(speech_med)
 
@@ -110,6 +169,11 @@ def mute(y, sr, ev):
     ramp = lambda a, b: np.linspace(a, b, fade) if out.ndim == 1 else np.linspace(a, b, fade)[:, None]
     for e in ev:
         if e["kind"] not in FIXABLE:
+            continue
+        if e["kind"] == META:                                     # 緊貼人聲：只切標記本身，前面做 2 ms 收尾
+            a0, a1 = int(round(e["t0"] * sr)), int(round(e["t1"] * sr)); f2 = max(1, min(a0, int(sr * 0.002)))
+            r2 = np.linspace(1, 0, f2); out[a0 - f2:a0] *= r2 if out.ndim == 1 else r2[:, None]
+            out[a0:a1] = 0; fixed += 1
             continue
         pad = 0.03 if e["kind"] == "摩擦／爆音" else 0.0
         a0 = max(0, int((e["t0"] - pad) * sr)); a1 = min(len(out), int((e["t1"] + pad) * sr))
@@ -128,7 +192,7 @@ def clean(y, sr):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("wav"); ap.add_argument("--fix"); ap.add_argument("--json", action="store_true")
+    ap.add_argument("wav"); ap.add_argument("--fix"); ap.add_argument("--json", action="store_true"); ap.add_argument("--strict", action="store_true")
     ap.add_argument("--min-gap", type=float, default=0.2); ap.add_argument("--rel", type=float, default=-30.0)
     a = ap.parse_args()
     y, sr = sf.read(a.wav, always_2d=True)
@@ -144,7 +208,12 @@ def main():
     if a.fix:
         out, fixed = mute(y, sr, ev)
         sf.write(a.fix, out if out.shape[1] > 1 else out[:, 0], sr, subtype="PCM_16")
-        print(f"已靜音 {fixed} 處 → {a.fix}（「其他」類請人工聽過再處理）")
+        left = [e for e in analyse(out.mean(1), sr, a.min_gap, a.rel)[0] if e["kind"] in FIXABLE + (SUSPECT,)]
+        print(f"已靜音 {fixed} 處 → {a.fix}；複檢剩 {len(left)} 處（「其他」類請人工聽過再處理）")
+        ev = left
+    if a.strict and any(e["kind"] in FIXABLE + (SUSPECT,) for e in ev):
+        print("未通過：還有可修的雜音", file=sys.stderr)
+        return 2
     return 0
 
 

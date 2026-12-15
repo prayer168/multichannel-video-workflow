@@ -19,6 +19,19 @@ import os, sys, json, time, base64, wave, re, argparse, urllib.request, urllib.e
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def strip_metadata(raw):
+    """拿掉 Gemini 附在聲音後面的 C2PA「AI 產生」標記；被當成聲音播出來會是滿刻度爆音（2.54.1）。
+    與 narration_noise_check.strip_metadata 相同；本檔會單獨複製到專案資料夾，所以自帶一份、只用標準庫。"""
+    i = raw.find(b"C2PA")
+    while i >= 0:
+        if raw[i + 12:i + 16] == b"jumb":
+            raw = raw[:i] + raw[i + 8 + int.from_bytes(raw[i + 4:i + 8], "little"):]
+            i = raw.find(b"C2PA", i)
+        else:
+            i = raw.find(b"C2PA", i + 4)
+    return raw
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=os.path.join(HERE, "旁白資料.json"))
@@ -57,7 +70,7 @@ def main():
         part = resp["candidates"][0]["content"]["parts"][0]["inlineData"]
         m = re.search(r"rate=(\d+)", part.get("mimeType", ""))
         rate = int(m.group(1)) if m else 24000
-        pcm = base64.b64decode(part["data"])
+        pcm = strip_metadata(base64.b64decode(part["data"]))
         with wave.open(os.path.join(a.out, f"{x}-{y}.wav"), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
         print(f"{x}-{y}：{len(pcm) / 2 / rate:.1f} 秒")
