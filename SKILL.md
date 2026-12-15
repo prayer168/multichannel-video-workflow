@@ -1,7 +1,7 @@
 ---
 name: multichannel-video-workflow
 metadata:
-  version: 2.54.1
+  version: 2.55.0
 description: 整合 Verify Content 逐鏡查證與八關驗收。 規劃、製作及上架「黑熊老師的自然教室」與「AI 觀測站」影片，涵蓋選題、查證、腳本、分鏡、配音、剪輯及上架文案。Claude Code 交付成片和文案；Codex 上架時製作縮圖、Shorts 封面與分享圖。依需求路由科普紀錄片、動態圖文、影片剪輯、縮圖和發布子技能。
 ---
 
@@ -9,15 +9,16 @@ description: 整合 Verify Content 逐鏡查證與八關驗收。 規劃、製�
 
 # 多頻道影片企劃與製作技能
 
-目前版本：2.54.1（2026-12-16）。**清除配音結尾爆音（必做）**：Gemini 音檔尾端的「AI 產生」標記會被當成聲音播成滿刻度爆音；產生端、檢查工具與混音三處都會擋，規則見 `references/fixed-settings.md` 第一節。2.54.0（2026-12-15）：**立體科技 HUD 動態影片**：先找真實資料截圖，再用程式寫畫面；畫面不出現「模擬」「示意」；動畫逐句對齊腳本與旁白；質感要絢麗、有科技感。規則見 `references/hud3d-motion.md`，工具在 `scripts/hud3d/`。前一版 2.53.0：**科普高留存敘事與視覺升級**：實證拆解六支高流量科普長片後新增 `references/science-storytelling-playbook.md`，納入四大科普敘事模型（S1 難度階梯／S2 路線站點 What-If 闖關／S3 異常偵探破案／S4 因果鏈奇觀巡禮）、反直覺數字日常尺度換算（Scale-to-Life）、全片視覺錨點母圖＋左上角低調章節進度膠囊＋PiP 小窗、重大反轉極簡大字轉折卡（限 3–5 次）、中段自然互動鉤子＋10 秒懸念橋接結尾、誠實說明欄（假設邊界／重算方法／資料來源），以及縮圖子技能四大高點擊科普縮圖母型（T1–T4）。2.52.0（2026-12-14）：影片八關查證。2.51.0 **6+1 視角審片＋紅綠燈改片＋永久智能素材庫＋品味沉澱**：新增 `scripts/build/tech_qc.py`（毫秒級單幀黑屏 `blackdetect=d=0`、無聲定格 `freezedetect+silencedetect`、`ebur128` 響度／真峰值與高密度審片抽幀）、`references/finished-video-quality-review.md` 加入 6+1 視角聯合審片清單（自然教室含第 7 視角「科學物理審核員」）與 🟢／🟡／🔴 紅綠燈改片權限＋改前 `_backup/` 備份；新增 `scripts/asset_library.py` 跨專案永久素材庫索引／檢索／離線 HTML 總覽（對接 `rights-tiered-review.md` T0/T1/T2）；`references/chapter-production-loop.md` 補上 `[停頓 Xs：懸念]` 語意呼吸感保護與提示音不搶拍規則；`references/02_成效與復盤.template.md` 加入「審片回饋與剪輯品味沉澱」表（須使用者確認才回寫規則）。2.50.0（2026-12-11）：**一律不用短網址**：所有文案只放 `https://www.youtube.com/watch?v=<影片ID>`，Shorts 也不用 `youtube.com/shorts/…`（Facebook 會封鎖），見第 5 節與 `youtube-publish/SKILL.md`。2.49.1：Shorts 置頂留言提醒改在公開日 20:40（公開後約 30 分鐘留言才開放），見 `youtube-publish/SKILL.md`。2.49.0：**跨鏡旁白驗收**：實際核對剪接前後完整語句；辨識漏字與波形相似度均不可單獨證明漏句或內容，見 `references/science-animation-physics.md`。2.48.0（2026-12-09）：**上架一次做完**：`youtube-publish` 預設包含四支置頂留言（Shorts 公開當晚 20:05 補做）、Facebook 宣傳文、三支 Reels 排程（開 AI 標示、上傳繁中字幕），並把主影片介紹傳到 LINE「無敵備份區」；大檔案改用分段上傳。見 `youtube-publish/SKILL.md`。2.47.0（2026-12-09）：**科學動畫要畫出過程、物理要正確**：風畫成沿速度場流動的流線（不用直線箭頭），高壓順時針外流、遇島繞行、遇山沿坡上升；地球真實貼圖自轉、亮面朝太陽；手電筒用 3D 光錐算光斑；影子背向太陽、L=h·cotθ；日記與紀錄表用手寫字與原子筆跟著旁白圈選、填寫；改動科學元件後跑 `scripts/build/physics_checks.mjs`；旁白分句改用 `scripts/build/asr_align_lines.py` 語音辨識對齊。見 `references/science-animation-physics.md`。2.46.0：**長片節拍與可修訂的前製**：自然教室 15–18 分鐘長片依 `references/longform-beat-sheet.md`。開場招呼放在三拍之後，不放第一句；「考考你」改為建議；「黑熊觀察任務」在片尾口說並寫進說明欄；固定結語保留。這四項不套用到 Shorts。成效復盤只記 YouTube 工作室匯出或老師授權的唯讀 Analytics，不預填基準數字。科普前製子技能升為 V1.4.0：已簽核階段可以帶版本註記重簽，靜默改檔仍會擋下。版本歷史（2.44.0 到 2.6.0 的敘述）完整保留在 `CHANGELOG.md`，本檔只留現行規則。
+目前版本：2.55.0（2026-12-16）。**四風格視覺矩陣擴充**：依四支高表現影片實證拆解，新增 `references/ai-watch-visual-styles.md`——AI 觀測站於深色「立體科技 HUD」（AW-1）外，補齊「清透工作檯實戰風」（AW-2：亮色文件樹＋紅綠 Diff 批註＋實測倍速膠囊＋3D 隱喻過場）與「暖米白雜誌榜單風」（AW-3：暖米白紙底＋立體紅字排名轉場＋頂部固定進度／星數抬頭＋單工具單隱喻＋中段里程碑卡）；同步擴充 `references/science-storytelling-playbook.md`，為自然教室新增「迷思翻案檔案模式」（膠捲劃線卡＋檔案座標抬頭＋側視／俯視雙視角動態圖解與實測進度條＋雙線索交叉驗證）與「純淨全幅紀錄片模式」（15–22 分鐘長片零 UI 雜訊留白與五層地理尺度推進）。前一版 2.54.1（2026-12-16）：**清除配音結尾爆音（必做）**：Gemini 音檔尾端的「AI 產生」標記會被當成聲音播成滿刻度爆音；產生端、檢查工具與混音三處都會擋，規則見 `references/fixed-settings.md` 第一節。2.54.0（2026-12-15）：**立體科技 HUD 動態影片**（`references/hud3d-motion.md`、`scripts/hud3d/`）。2.53.0：**科普高留存敘事與視覺升級**（`references/science-storytelling-playbook.md`、S1–S4 與 T1–T4）。2.52.0（2026-12-14）：影片八關查證。2.51.0 **6+1 視角審片＋紅綠燈改片＋永久智能素材庫＋品味沉澱**（`scripts/build/tech_qc.py`、`scripts/asset_library.py`）。2.50.0（2026-12-11）：**一律不用短網址**。2.49.1～2.46.0 規則與完整版本歷史保留在 `CHANGELOG.md`，本檔只留現行規則。
 
 已核定片尾：AI Watch 四種主題片尾與自然教室熊掌片尾的正式路徑、來源及核定範圍見 `assets/brand-approved/v1/README.md`。其他獨立品牌資產依各頻道設定檔判定，不由片尾核定推導。
 
 本技能以案例式教學、生活化解釋、循序示範和清楚的觀眾成果為共用方法，並支援兩個彼此區隔的頻道：**黑熊老師的自然教室**與**AI 觀測站（AI Watch）**。本技能參考公開影片可觀察到的教學結構，不複製其他創作者的品牌素材、固定台詞或專屬視覺。
 
 每個專案必須先選定一個頻道設定檔，並**一定先讀 `references/fixed-settings.md`**（使用者定案的固定設定，兩頻道通用，優先於頻道設定檔的品牌影音條文）。詳細規則在 `references/` 與 `profiles/`，需要時再讀取：
-- `references/science-storytelling-playbook.md`：**科普高留存敘事與視覺製作手冊**（2.53.0）——四大科普敘事模型（S1 難度階梯／S2 路線站點 What-If 闖關／S3 異常偵探破案／S4 因果鏈奇觀巡禮）、反直覺數字日常尺度換算、全片視覺錨點母圖＋左上角章節進度膠囊、重大反轉極簡大字轉折卡、中段互動鉤子、10 秒懸念橋接結尾與誠實說明欄；自然教室科普企劃與腳本必讀
-- `references/hud3d-motion.md`：**立體科技 HUD 動態影片**（2.54.0）——真實截圖取得與標註、畫面不寫「模擬／示意」時的誠實畫法、逐字對時、立體動畫引擎 `scripts/hud3d/`、抽格驗收與踩坑；AI Watch 的工具、設定、資安、新聞題，或使用者要求科技感、絢麗、立體動畫時必讀
+- `references/science-storytelling-playbook.md`：**科普高留存敘事與視覺製作手冊**（2.55.0）——四大科普敘事模型（S1–S4）、反直覺數字日常尺度換算、全片視覺錨點母圖＋左上角章節進度膠囊、重大反轉極簡大字轉折卡、中段互動鉤子、10 秒懸念橋接結尾、誠實說明欄，以及兩種進階視覺模式（迷思翻案檔案模式／純淨全幅紀錄片模式）；自然教室科普企劃與腳本必讀
+- `references/ai-watch-visual-styles.md`：**AI Watch 視覺風格手冊**（2.55.0）——AI 觀測站三大主力風格矩陣（AW-1 深色立體科技 HUD／AW-2 清透工作檯實戰風／AW-3 暖米白雜誌榜單風），含雙軌錄屏與文件樹 Diff 批註、實測倍速膠囊、暖米白排名進度抬頭與單工具單隱喻分鏡規範；AI Watch 深度實戰或 Top N 盤點片必讀
+- `references/hud3d-motion.md`：**立體科技 HUD 動態影片**（2.54.0）——真實截圖取得與標註、畫面不寫「模擬／示意」時的誠實畫法、逐字對時、立體動畫引擎 `scripts/hud3d/`、抽格驗收與踩坑；AI Watch 選用 AW-1（工具、設定、資安、新聞題，或使用者要求深色科技感、絢麗、立體動畫）時必讀
 - `references/science-animation-physics.md`：**科學動畫元件與物理原則驗證**（2.47.0）——旁白講到就演出、風流線／地球自轉與受光／3D 光錐／影子／寫實地形的正確畫法、`physics_checks.mjs` 自我測試、語音辨識分句對齊、Shorts 直式取景；所有科普影片製作與驗收必讀
 - `references/finished-video-quality-review.md`：**成片逐段驗收、6+1 視角聯合審片與紅綠燈改片權限**（2.51.0）——主片與每支 Shorts 的旁白、科學動畫、字幕、手機可讀性、6+1 視角清單、🟢／🟡／🔴 改片權限與 `_backup/` 備份；搭配 `scripts/build/tech_qc.py` 毫秒級掃描單幀黑屏、無聲定格與響度。使用者要求檢查或「OK 才上架」時讀取。
 - `scripts/asset_library.py`：**跨專案永久智能素材庫**（2.51.0）——`scan`／`annotate`／`search`／`html` 建立可檢索真實素材索引與離線總覽，對接 `rights-tiered-review.md` 的 T0/T1/T2 與雙頻道限制（見 `references/real-base-motion-layers.md`）。
