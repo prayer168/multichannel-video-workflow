@@ -56,7 +56,7 @@ description: 為黑熊老師的自然教室與 AI 觀測站製作成片後的全
 - Mark any scientific claim or number that still needs verification; it may not appear on an image until verified.
 
 ### 2. Concepts
-- **主影片**：3 distinct concepts A/B/C that differ in visual thesis and composition, not just wording/color. Candidate kinds: wow, why, experiment, result, contrast, problem-solution, verification, tutorial.
+- **主影片**：3 distinct concepts A/B/C that differ in visual thesis and composition, not just wording/color. Candidate kinds: wow, why, experiment, result, contrast, problem-solution, verification, tutorial. For `blackbear-science`, actively draw from the **4 high-CTR science thumbnail archetypes** (`T1 零字／少字視覺隱喻`、`T2 地圖／場域異常圈選`、`T3 科學剖面直視圖`、`T4 極端數值／實測雙邊對決`, see `references/strategy-and-scoring.md`), ensure thumbnail copy **complements rather than repeats** the YouTube title, keep curiosity tone (no fearmongering words like「太可怕了」), and include a subtle honest corner note when the hero visual is an AI conceptual illustration (e.g. `示意插圖`).
 - **每支 Shorts**：1 cover concept based on that Short's own hook (not the main video's). The three Shorts must not repeat each other's text or composition.
 - **Facebook**：the main-video share image reuses the selected main concept, re-composed for 1200×630; each Shorts share image reuses that Short's concept, re-composed for 4:5. Text may be slightly longer than YouTube (kicker + title) but follows the 7.5 Facebook copy for that video.
 - Each concept records: target viewer, hook, subject, layout, emotion, exact Traditional Chinese text (主標 2–6 字，副標 ≤12 字), paired title, truth note, reference frames, rights note.

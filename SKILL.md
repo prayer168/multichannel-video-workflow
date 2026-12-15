@@ -1,7 +1,7 @@
 ---
 name: multichannel-video-workflow
 metadata:
-  version: 2.52.0
+  version: 2.53.0
 description: 整合 Verify Content 逐鏡查證與八關驗收。 規劃、製作及上架「黑熊老師的自然教室」與「AI 觀測站」影片，涵蓋選題、查證、腳本、分鏡、配音、剪輯及上架文案。Claude Code 交付成片和文案；Codex 上架時製作縮圖、Shorts 封面與分享圖。依需求路由科普紀錄片、動態圖文、影片剪輯、縮圖和發布子技能。
 ---
 
@@ -9,13 +9,14 @@ description: 整合 Verify Content 逐鏡查證與八關驗收。 規劃、製�
 
 # 多頻道影片企劃與製作技能
 
-目前版本：2.52.0（2026-12-14）。影片八關查證。2.51.0 **6+1 視角審片＋紅綠燈改片＋永久智能素材庫＋品味沉澱**：新增 `scripts/build/tech_qc.py`（毫秒級單幀黑屏 `blackdetect=d=0`、無聲定格 `freezedetect+silencedetect`、`ebur128` 響度／真峰值與高密度審片抽幀）、`references/finished-video-quality-review.md` 加入 6+1 視角聯合審片清單（自然教室含第 7 視角「科學物理審核員」）與 🟢／🟡／🔴 紅綠燈改片權限＋改前 `_backup/` 備份；新增 `scripts/asset_library.py` 跨專案永久素材庫索引／檢索／離線 HTML 總覽（對接 `rights-tiered-review.md` T0/T1/T2）；`references/chapter-production-loop.md` 補上 `[停頓 Xs：懸念]` 語意呼吸感保護與提示音不搶拍規則；`references/02_成效與復盤.template.md` 加入「審片回饋與剪輯品味沉澱」表（須使用者確認才回寫規則）。2.50.0（2026-12-11）：**一律不用短網址**：所有文案只放 `https://www.youtube.com/watch?v=<影片ID>`，Shorts 也不用 `youtube.com/shorts/…`（Facebook 會封鎖），見第 5 節與 `youtube-publish/SKILL.md`。2.49.1：Shorts 置頂留言提醒改在公開日 20:40（公開後約 30 分鐘留言才開放），見 `youtube-publish/SKILL.md`。2.49.0：**跨鏡旁白驗收**：實際核對剪接前後完整語句；辨識漏字與波形相似度均不可單獨證明漏句或內容，見 `references/science-animation-physics.md`。2.48.0（2026-12-09）：**上架一次做完**：`youtube-publish` 預設包含四支置頂留言（Shorts 公開當晚 20:05 補做）、Facebook 宣傳文、三支 Reels 排程（開 AI 標示、上傳繁中字幕），並把主影片介紹傳到 LINE「無敵備份區」；大檔案改用分段上傳。見 `youtube-publish/SKILL.md`。2.47.0（2026-12-09）：**科學動畫要畫出過程、物理要正確**：風畫成沿速度場流動的流線（不用直線箭頭），高壓順時針外流、遇島繞行、遇山沿坡上升；地球真實貼圖自轉、亮面朝太陽；手電筒用 3D 光錐算光斑；影子背向太陽、L=h·cotθ；日記與紀錄表用手寫字與原子筆跟著旁白圈選、填寫；改動科學元件後跑 `scripts/build/physics_checks.mjs`；旁白分句改用 `scripts/build/asr_align_lines.py` 語音辨識對齊。見 `references/science-animation-physics.md`。2.46.0：**長片節拍與可修訂的前製**：自然教室 15–18 分鐘長片依 `references/longform-beat-sheet.md`。開場招呼放在三拍之後，不放第一句；「考考你」改為建議；「黑熊觀察任務」在片尾口說並寫進說明欄；固定結語保留。這四項不套用到 Shorts。成效復盤只記 YouTube 工作室匯出或老師授權的唯讀 Analytics，不預填基準數字。科普前製子技能升為 V1.4.0：已簽核階段可以帶版本註記重簽，靜默改檔仍會擋下。版本歷史（2.44.0 到 2.6.0 的敘述）完整保留在 `CHANGELOG.md`，本檔只留現行規則。
+目前版本：2.53.0（2026-12-15）。**科普高留存敘事與視覺升級**：實證拆解六支高流量科普長片後新增 `references/science-storytelling-playbook.md`，納入四大科普敘事模型（S1 難度階梯／S2 路線站點 What-If 闖關／S3 異常偵探破案／S4 因果鏈奇觀巡禮）、反直覺數字日常尺度換算（Scale-to-Life）、全片視覺錨點母圖＋左上角低調章節進度膠囊＋PiP 小窗、重大反轉極簡大字轉折卡（限 3–5 次）、中段自然互動鉤子＋10 秒懸念橋接結尾、誠實說明欄（假設邊界／重算方法／資料來源），以及縮圖子技能四大高點擊科普縮圖母型（T1–T4）。2.52.0（2026-12-14）：影片八關查證。2.51.0 **6+1 視角審片＋紅綠燈改片＋永久智能素材庫＋品味沉澱**：新增 `scripts/build/tech_qc.py`（毫秒級單幀黑屏 `blackdetect=d=0`、無聲定格 `freezedetect+silencedetect`、`ebur128` 響度／真峰值與高密度審片抽幀）、`references/finished-video-quality-review.md` 加入 6+1 視角聯合審片清單（自然教室含第 7 視角「科學物理審核員」）與 🟢／🟡／🔴 紅綠燈改片權限＋改前 `_backup/` 備份；新增 `scripts/asset_library.py` 跨專案永久素材庫索引／檢索／離線 HTML 總覽（對接 `rights-tiered-review.md` T0/T1/T2）；`references/chapter-production-loop.md` 補上 `[停頓 Xs：懸念]` 語意呼吸感保護與提示音不搶拍規則；`references/02_成效與復盤.template.md` 加入「審片回饋與剪輯品味沉澱」表（須使用者確認才回寫規則）。2.50.0（2026-12-11）：**一律不用短網址**：所有文案只放 `https://www.youtube.com/watch?v=<影片ID>`，Shorts 也不用 `youtube.com/shorts/…`（Facebook 會封鎖），見第 5 節與 `youtube-publish/SKILL.md`。2.49.1：Shorts 置頂留言提醒改在公開日 20:40（公開後約 30 分鐘留言才開放），見 `youtube-publish/SKILL.md`。2.49.0：**跨鏡旁白驗收**：實際核對剪接前後完整語句；辨識漏字與波形相似度均不可單獨證明漏句或內容，見 `references/science-animation-physics.md`。2.48.0（2026-12-09）：**上架一次做完**：`youtube-publish` 預設包含四支置頂留言（Shorts 公開當晚 20:05 補做）、Facebook 宣傳文、三支 Reels 排程（開 AI 標示、上傳繁中字幕），並把主影片介紹傳到 LINE「無敵備份區」；大檔案改用分段上傳。見 `youtube-publish/SKILL.md`。2.47.0（2026-12-09）：**科學動畫要畫出過程、物理要正確**：風畫成沿速度場流動的流線（不用直線箭頭），高壓順時針外流、遇島繞行、遇山沿坡上升；地球真實貼圖自轉、亮面朝太陽；手電筒用 3D 光錐算光斑；影子背向太陽、L=h·cotθ；日記與紀錄表用手寫字與原子筆跟著旁白圈選、填寫；改動科學元件後跑 `scripts/build/physics_checks.mjs`；旁白分句改用 `scripts/build/asr_align_lines.py` 語音辨識對齊。見 `references/science-animation-physics.md`。2.46.0：**長片節拍與可修訂的前製**：自然教室 15–18 分鐘長片依 `references/longform-beat-sheet.md`。開場招呼放在三拍之後，不放第一句；「考考你」改為建議；「黑熊觀察任務」在片尾口說並寫進說明欄；固定結語保留。這四項不套用到 Shorts。成效復盤只記 YouTube 工作室匯出或老師授權的唯讀 Analytics，不預填基準數字。科普前製子技能升為 V1.4.0：已簽核階段可以帶版本註記重簽，靜默改檔仍會擋下。版本歷史（2.44.0 到 2.6.0 的敘述）完整保留在 `CHANGELOG.md`，本檔只留現行規則。
 
 已核定片尾：AI Watch 四種主題片尾與自然教室熊掌片尾的正式路徑、來源及核定範圍見 `assets/brand-approved/v1/README.md`。其他獨立品牌資產依各頻道設定檔判定，不由片尾核定推導。
 
 本技能以案例式教學、生活化解釋、循序示範和清楚的觀眾成果為共用方法，並支援兩個彼此區隔的頻道：**黑熊老師的自然教室**與**AI 觀測站（AI Watch）**。本技能參考公開影片可觀察到的教學結構，不複製其他創作者的品牌素材、固定台詞或專屬視覺。
 
 每個專案必須先選定一個頻道設定檔，並**一定先讀 `references/fixed-settings.md`**（使用者定案的固定設定，兩頻道通用，優先於頻道設定檔的品牌影音條文）。詳細規則在 `references/` 與 `profiles/`，需要時再讀取：
+- `references/science-storytelling-playbook.md`：**科普高留存敘事與視覺製作手冊**（2.53.0）——四大科普敘事模型（S1 難度階梯／S2 路線站點 What-If 闖關／S3 異常偵探破案／S4 因果鏈奇觀巡禮）、反直覺數字日常尺度換算、全片視覺錨點母圖＋左上角章節進度膠囊、重大反轉極簡大字轉折卡、中段互動鉤子、10 秒懸念橋接結尾與誠實說明欄；自然教室科普企劃與腳本必讀
 - `references/science-animation-physics.md`：**科學動畫元件與物理原則驗證**（2.47.0）——旁白講到就演出、風流線／地球自轉與受光／3D 光錐／影子／寫實地形的正確畫法、`physics_checks.mjs` 自我測試、語音辨識分句對齊、Shorts 直式取景；所有科普影片製作與驗收必讀
 - `references/finished-video-quality-review.md`：**成片逐段驗收、6+1 視角聯合審片與紅綠燈改片權限**（2.51.0）——主片與每支 Shorts 的旁白、科學動畫、字幕、手機可讀性、6+1 視角清單、🟢／🟡／🔴 改片權限與 `_backup/` 備份；搭配 `scripts/build/tech_qc.py` 毫秒級掃描單幀黑屏、無聲定格與響度。使用者要求檢查或「OK 才上架」時讀取。
 - `scripts/asset_library.py`：**跨專案永久智能素材庫**（2.51.0）——`scan`／`annotate`／`search`／`html` 建立可檢索真實素材索引與離線總覽，對接 `rights-tiered-review.md` 的 T0/T1/T2 與雙頻道限制（見 `references/real-base-motion-layers.md`）。
@@ -105,7 +106,7 @@ description: 整合 Verify Content 逐鏡查證與八關驗收。 規劃、製�
 - 題目來自階段 0 選題雷達時，沿用雷達報告的資料與來源；否則依既有材料確認主題、觀眾、觀看情境、觀眾問題、可檢查成果與時長；缺少影響製作的資訊時再詢問
 - 6 項指標各 0–2 分：受眾需求、可信度／可查證性、具體成果、展示方式、差異化、製作可行性。分數用於比較，不是開拍保證；自然教室補充科學正確、時令契合、所屬內容系列與安全（年級只調整用語，不以教學進度選題），AI Watch 補充時效、安裝門檻與版本穩定度。
 - 一句話承諾：「看完你將能夠＿＿，而且不需要＿＿」
-- 敘事模式：A 圖層巡禮（宏觀到微觀，最後切回台灣）/ B 技巧清單（TIP N）/ C 故事主角（虛構角色＋AI 插畫）/ D 從零建置（資料夾 → 金鑰 → 功能 → 打包成 App）
+- 敘事模式：共用模式 A 圖層巡禮（宏觀到微觀，最後切回台灣）/ B 技巧清單（TIP N）/ C 故事主角（虛構角色＋AI 插畫）/ D 從零建置（資料夾 → 金鑰 → 功能 → 打包成 App）；自然教室科普片優先另選 `references/science-storytelling-playbook.md` 的四大科普高留存模型：**S1 難度階梯遞增 / S2 路線站點 What-If 闖關 / S3 異常偵探破案 / S4 因果鏈奇觀巡禮**（2.53.0）
 
 ### 2. 收集可驗證的內容與操作步驟
 **長篇科普紀錄片**（自然教室 10 分鐘以上、需逐句查證與素材授權紀錄者）：改用 `blackbear-science-video/SKILL.md` 的 A→C3 流程。15–18 分鐘長片同時依 `references/longform-beat-sheet.md`。B、C1、C2 還要讀 `profiles/blackbear-science.md` 與 `references/style-guide.md`。建立 `research/sources.csv`、`claims.csv`、`shots.csv`、`fact_review.csv` 與 `assets/rights_decisions.csv`，佔位內容不推進階段。已簽核後若要改前製檔，用子技能的 `revise` 留下原因、修改前後雜湊與審查者，不要另開新專案重跑。C3 交接包通過 `audit_v13.py --gate handoff` 後，配音、品牌片頭片尾、縮圖與上架仍回本技能各節處理。
@@ -122,7 +123,7 @@ description: 整合 Verify Content 逐鏡查證與八關驗收。 規劃、製�
 - 不複製 Papaya 的原句或專屬素材；僅參考公開可觀察的教學結構。
 - 自我介紹與 CTA 依本頻道規範。自然教室長片在三拍之後才說「我是黑熊老師」，並保留固定結語；AI 觀測站與 Shorts 不套用這句。避免長篇閒聊與無證據的誇張形容。
 - SEO 適用時自然提到主題與關鍵字，不硬塞或強制出現時點。
-- 依 `references/style-guide.md`「觸動人心與留存的腳本規則」寫作：三拍開場、觀眾當主角、懸念並兌現、真實卡關、具體故事、`[節奏轉換]` 標註、情緒弧線、結尾回扣開場；寫完逐項核對自我檢查表。所有戲劇化設計都必須建立在真實成果與證據上。
+- 依 `references/style-guide.md`「觸動人心與留存的腳本規則」寫作：三拍開場、觀眾當主角、懸念並兌現、真實卡關、具體故事、`[節奏轉換]` 標註、情緒弧線、結尾回扣開場；寫完逐項核對自我檢查表。自然教室長片同時套用 `references/science-storytelling-playbook.md`：至少 4 處日常尺度換算（Scale-to-Life）、1 處中段自然互動鉤子、全片視覺錨點母圖與 10 秒懸念橋接下集結尾。所有戲劇化設計都必須建立在真實成果與證據上。
 動畫解說採生活任務串聯，用角色反應說明概念，並標類比邊界；角色須有敘事功能，品牌黑熊沿用核定素材。尚未實測時，先寫成功／部分成功／失敗分支，配音前按證據只選一支；詳細流程見 `references/animation-handoff.md`。
 每一段標出 `[畫面：…]`、`[標註：…]`。寫完後附上依實際配音估計的時長與待查證清單。
 **動態圖文類影片**（畫面主要由程式產生的版面、卡片、圖表與攝影機運動構成）：腳本定稿後轉讀 `motion-explainer-workflow/SKILL.md`，以 `motion-explainer-workflow/references/awesome-ai-motion-integration.md` 找靈感與選動效，再依 `motion-explainer-workflow/references/motion-graphics-ecosystem.md` 選引擎，最後以 `motion-explainer-workflow/references/studio-style-production.md` 建立 brief、風格卡、分鏡與靜幀覆蓋；AI 程式動態圖形另依 `motion-explainer-workflow/references/code-motion-prompt-workflow.md` 做短片原型、迭代與配方轉移驗證；配音、品牌與上架仍回本技能。**動態圖文類影片採三停點**（2026-11-04 使用者決定）：① 需求確認（含腳本定稿版本）→ ② 風格幀 → ③ 匯出前工作區預覽，其餘自行完成並自查，依 `motion-explainer-workflow/references/motion-showreel-integration.md`。
@@ -158,7 +159,7 @@ description: 整合 Verify Content 逐鏡查證與八關驗收。 規劃、製�
 ### 5. 標題、縮圖、說明欄（SEO 版；寫入 04_標題與縮圖.md、製作後/上架文案.txt）
 - 標題候選 × 5，優先清楚、準確、符合該頻道語氣；主要關鍵字自然放入標題，不為了 SEO 堆疊或硬拉長。原有鉤子句型只在符合當前頻道設定檔與使用者要求時使用；不採用聳動、恐嚇、誇大或未經量測的數字承諾。
 - 可記錄縮圖構想，但 Claude Code 無須製作圖片或呼叫 Codex；Codex 上架時依成片和文案設計並製作。
-- 說明欄：**開頭 1–2 句含關鍵字的摘要（簡短且準確反映本集內容）** → 🔹 內容綱要（章節名稱用觀眾的搜尋詞）/ 🔹 提示詞連結 / 🔹 網站連結 / 🔹 支持 / 🔹 會員目錄 / Hashtag 3–5 個（依重要性排序）
+- 說明欄：**開頭 1–2 句含關鍵字的摘要（簡短且準確反映本集內容）** → 🔹 內容綱要（章節名稱用觀眾的搜尋詞）/ 🔹 黑熊觀察任務（自然教室長片）/ 🔹 本集研究與實測說明（自然教室必附：假設與實驗邊界、重算方法、資料來源、畫面授權與示意標記，見 `references/science-storytelling-playbook.md`）/ 🔹 提示詞連結 / 🔹 網站連結 / 🔹 支持 / 🔹 會員目錄 / Hashtag 3–5 個（依重要性排序）
 - 標籤：主要與次要關鍵字、工具名的中英文、簡體寫法、常見錯字，總長 500 字元以內
 - 英文標題與英文說明欄摘要依需求提供；置頂留言（重點＋提示詞連結＋一個問題）
 - 禁止關鍵字堆疊與誤導性標題

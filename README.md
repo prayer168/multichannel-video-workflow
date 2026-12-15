@@ -1,11 +1,17 @@
 # multichannel-video-workflow
 
-2.52.0（2026-12-14） 整合 Verify Content 逐鏡查證與八關驗收。每次製片依 [跨頻道驗證](references/verify-video.md) 自動調用 Verify Content，沿用既有固定設定、審片與發布權限。
+2.53.0（2026-12-15） 納入科普高留存敘事與視覺製作手冊（四大科普敘事模型 S1–S4、日常尺度換算、視覺錨點母圖＋章節進度膠囊、重大反轉極簡大字轉折卡、中段互動與懸念橋接結尾、誠實說明欄與四大高點擊科普縮圖母型 T1–T4）。每次製片依 [跨頻道驗證](references/verify-video.md) 自動調用 Verify Content，沿用既有固定設定、審片與發布權限。
 
 > 以案例式、生活化和可跟做的教學結構，規劃與製作「黑熊老師的自然教室」或「AI 觀測站（AI Watch）」影片。使用獨立的頻道設定檔管理受眾、選題、查證、語氣與品牌影音。
 > A channel-aware YouTube production skill for Black Bear Teacher's Nature Classroom and AI Watch.
 
-**Version:** 2.52.0（2026-12-14）
+**Version:** 2.53.0（2026-12-15）
+
+## 2.53.0：科普高留存敘事與視覺製作升級（六支高流量科普實證提煉）
+
+- **科普高留存製作手冊**：新增 [科普高留存敘事與視覺製作手冊](references/science-storytelling-playbook.md)，將六支高流量科普影片的實證亮點結構化為可重複套用的自然教室規則：四大科普敘事模型（S1 難度階梯／S2 路線站點 What-If 闖關／S3 異常偵探破案／S4 因果鏈奇觀巡禮）、反直覺數字日常尺度換算（Scale-to-Life）、全片視覺錨點母圖＋PiP 實拍小窗、中段輕量互動鉤子、10 秒懸念橋接結尾，以及公開假設邊界與資料來源的「誠實說明欄」。
+- **節拍與畫面規範連動**：更新 [長片節拍規格](references/longform-beat-sheet.md) 與 [長片逐章製作與審片修正](references/chapter-production-loop.md)，納入 S1–S4 模型選擇、全片上限 3–5 次的「重大反轉極簡大字轉折卡」例外條款，以及與舊版素材分類標示區隔的左上角觀眾導航膠囊／右上角單行來源角標安全版位。
+- **科普縮圖策略升級**：更新 [縮圖子技能](youtube-thumbnail-strategist/SKILL.md) 與 [strategy-and-scoring.md](youtube-thumbnail-strategist/references/strategy-and-scoring.md)，加入科普四大高點擊母型（T1 零字／少字視覺隱喻、T2 地圖／場域異常圈選、T3 科學剖面直視圖、T4 極端數值／實測雙邊對決）、標題－縮圖互補檢查與 AI 示意角標規則。
 
 ## 2.51.0：6+1 視角聯合審片、紅綠燈改片權限、永久智能素材庫與品味沉澱
 
