@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.54.0 — 2026-12-15
+
+依使用者指示，把《Muse 可以放心用嗎？》的做法加入技能。
+- 新增 `references/hud3d-motion.md`：先找真實資料截圖再用程式寫畫面、畫面不出現「模擬」「示意」、動畫逐句對齊腳本、絢麗立體科技感；附截圖規則、流程、版面、驗收與踩坑。
+- 新增 `scripts/hud3d/`：`kit.js` 立體動畫引擎、`align_narration.py` 逐字對時、`capture.py` 抽格與輸出、`mix.py` 混音、`check_screen_text.py` 畫面文字關卡、場景範本與 11 幕完整範例。
+- `references/image-led-motion-graphics.md`、`references/chapter-production-loop.md`、`references/guided-production.md`、`references/finished-video-quality-review.md`、`profiles/ai-watch.md`：銜接新規則，說明與既有標示規則的分工。
+
 ## [2.53.0] - 2026-12-15
 依使用者核定之五步升級計畫（實證拆解六支高流量科普長片後提煉七大亮點，全面融入自然教室製片流程）：
 - **新增 `references/science-storytelling-playbook.md`**：收錄四大科普高留存敘事模型（S1 難度階梯遞增、S2 路線站點／What-If 闖關、S3 異常現象偵探破案、S4 因果鏈奇觀巡禮）、反直覺數字日常尺度換算（Scale-to-Life）對照與視覺對比規則、全片視覺錨點母圖＋PiP 實拍小窗＋左上角章節進度膠囊、重大反轉極簡大字轉折卡、中段自然互動鉤子、10 秒懸念橋接結尾，以及公開假設邊界／重算方法／資料來源的「誠實說明欄」範本。
