@@ -51,5 +51,5 @@ def main():
     if a.intro: x=rd(a.intro)[:int(st*R)];x=norm(x,-18);m[:len(x)]+=x
     if a.outro: m=np.concatenate([m,norm(rd(a.outro),-17)])
     t=tempfile.mktemp('.wav');sf.write(t,m,R,subtype='FLOAT');j=lufs(t)
-    subprocess.run(['ffmpeg','-y','-v','error','-i',t,'-af',f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=false",'-ar',str(R),P('mix.wav')],check=True);j=lufs(P('mix.wav'));print('mix.wav',round(len(m)/R,2),'秒',j['input_i'],'LUFS',j['input_tp'],'dBTP')
+    subprocess.run(['ffmpeg','-y','-v','error','-i',t,'-af',f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=false,aresample=192000,alimiter=limit=0.66:attack=3:release=60:level=disabled",'-ar',str(R),P('mix.wav')],check=True);j=lufs(P('mix.wav'));print('mix.wav',round(len(m)/R,2),'秒',j['input_i'],'LUFS',j['input_tp'],'dBTP')
 if __name__=='__main__': main()
