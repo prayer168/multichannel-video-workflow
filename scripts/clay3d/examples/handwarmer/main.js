@@ -1,0 +1,4 @@
+import{R}from'./lib.js';import*as K from'./kit2.js';import s1 from'./s1.js';import s2 from'./s2.js';import s3 from'./s3.js';import s4 from'./s4.js';
+const SC={...s1,...s2,...s3,...s4};window.SCENES=Object.fromEntries(Object.entries(SC).map(([k,v])=>[k,v.r]));
+const id=location.hash.slice(1);window.ready=(async()=>{await document.fonts.load('900 40px "NotoTCsub"','繁體中文');await document.fonts.load('700 40px "NotoTCsub"','繁體中文');await document.fonts.load('900 40px "Noto Sans CJK TC"','繁體');if(!SC[id])return 1;K.range(...SC[id].r);await K.loadBear();const f=SC[id].f();window.setT=f;return 1})();window.ready.catch(e=>console.log('FAIL',id,e.stack));
+window.mute=()=>{R.render=()=>{}};

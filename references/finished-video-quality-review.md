@@ -2,6 +2,8 @@
 
 適用於使用者要求檢查影片、修正畫面後驗收，或要求「檢查 OK 才上架」。主影片及每支指定 Shorts 各自檢查，對應實際將上傳的檔案、字幕、縮圖和版本；不得以來源檔、舊版或長片代替短片驗收。若需要先修正，保留原始版與可重製來源，另存新版並重新驗收受影響範圍。
 
+**所有影片必做（2.57.0）**：`python scripts/build/narration_repeat_check.py <成片音軌或旁白.wav> <逐字稿.txt>` 重複唸 0 處，△ 列出的數字逐項和畫面、字幕核對；`python scripts/build/subs_phrase.py check <字幕.srt>` PASS。只核對逐字稿文字不算檢查過聲音。
+
 **立體科技 HUD 影片（2.54.0）另加**：`python scripts/hud3d/check_screen_text.py <scenes.js>` 確認畫面沒有「模擬」「示意」，並逐項完成 [hud3d-motion.md](hud3d-motion.md) 第六節抽格驗收。
 
 ## 逐段檢查

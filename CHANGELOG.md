@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.57.0 — 2026-12-17
+
+依使用者指示，把《暖暖包不用搓》的做法與上架後的修正寫進技能（接在 2.56.0 的風格規格之後，補上它標示「待補」的原始程式）。
+- 新增 `scripts/clay3d/`：three.js 角色動畫引擎、演技與道具、逐字對時、抽格與可續跑的一鍵渲染、音效自動落點，附 47 幕完整範例。
+- `references/character-quest-3d.md`：補第九～十二節（把腳本變成戲、引擎與全片流程、三條成片硬規則、上架後改錯）。
+- 新增 `scripts/build/narration_repeat_check.py`：語音辨識比對旁白與逐字稿，抓重複唸、多唸、數字唸錯。
+- 新增 `scripts/build/subs_phrase.py`：字幕照標點與詞語斷行，並檢查切斷的詞、短引號、重疊、過長。
+- `references/subtitle-style.md`、`fixed-settings.md`、`finished-video-quality-review.md`、`youtube-publish/SKILL.md`：兩道關卡列為必做。
+- `tests/test_subs_phrase.py`：字幕斷行測試。
+
 ## 2.56.0 — 2026-12-17
 
 依使用者指定，以自有成片《暖暖包不用搓》作為之後新影片可參考的風格：

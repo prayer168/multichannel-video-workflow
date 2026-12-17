@@ -1,11 +1,17 @@
 # multichannel-video-workflow
 
-2.56.0（2026-12-17） 新增兩頻道共用的「立體玩具故事風」（`references/character-quest-3d.md`，AI Watch 編號 AW-4）。前一版 2.55.0（2026-12-16）擴充雙頻道四種實證視覺風格：AI Watch 新增「清透工作檯實戰風（AW-2）」與「暖米白雜誌榜單風（AW-3）」（`references/ai-watch-visual-styles.md`），與深色「立體科技 HUD（AW-1）」組成三風格矩陣；自然教室於 `references/science-storytelling-playbook.md` 擴充「迷思翻案檔案模式」與「純淨全幅紀錄片模式」。前一版 2.54.1（2026-12-16）清除配音結尾爆音（產生、檢查、混音三道關卡）；2.54.0 新增立體科技 HUD 動態影片；2.53.0 納入科普高留存敘事與視覺製作手冊（S1–S4 與 T1–T4）。每次製片依 [跨頻道驗證](references/verify-video.md) 自動調用 Verify Content，沿用既有固定設定、審片與發布權限。
+2.57.0（2026-12-17） 收錄立體玩具故事風的原始動畫引擎與 47 幕範例（`scripts/clay3d/`），並把「旁白重複唸檢查」「字幕照詞語斷行」列為成片關卡。前一版 2.56.0（2026-12-17） 新增兩頻道共用的「立體玩具故事風」（`references/character-quest-3d.md`，AI Watch 編號 AW-4）。前一版 2.55.0（2026-12-16）擴充雙頻道四種實證視覺風格：AI Watch 新增「清透工作檯實戰風（AW-2）」與「暖米白雜誌榜單風（AW-3）」（`references/ai-watch-visual-styles.md`），與深色「立體科技 HUD（AW-1）」組成三風格矩陣；自然教室於 `references/science-storytelling-playbook.md` 擴充「迷思翻案檔案模式」與「純淨全幅紀錄片模式」。前一版 2.54.1（2026-12-16）清除配音結尾爆音（產生、檢查、混音三道關卡）；2.54.0 新增立體科技 HUD 動態影片；2.53.0 納入科普高留存敘事與視覺製作手冊（S1–S4 與 T1–T4）。每次製片依 [跨頻道驗證](references/verify-video.md) 自動調用 Verify Content，沿用既有固定設定、審片與發布權限。
 
 > 以案例式、生活化和可跟做的教學結構，規劃與製作「黑熊老師的自然教室」或「AI 觀測站（AI Watch）」影片。使用獨立的頻道設定檔管理受眾、選題、查證、語氣與品牌影音。
 > A channel-aware YouTube production skill for Black Bear Teacher's Nature Classroom and AI Watch.
 
-**Version:** 2.56.0（2026-12-17）
+**Version:** 2.57.0（2026-12-17）
+
+## 2.57.0：立體玩具故事風引擎與兩道成片關卡
+
+- **原始動畫引擎**：`scripts/clay3d/`，含《暖暖包不用搓》47 幕完整範例；規則見 [references/character-quest-3d.md](references/character-quest-3d.md)。
+- **旁白重複唸檢查**：`scripts/build/narration_repeat_check.py` 用語音辨識比對聲音與逐字稿，抓重複、多唸與數字唸錯。
+- **字幕照詞語斷行**：`scripts/build/subs_phrase.py make／check`，不切斷詞、短引號、數字與單位。
 
 ## 2.56.0：立體玩具故事風
 
@@ -531,6 +537,7 @@ git clone https://github.com/prayer168/multichannel-video-workflow.git ~/.claude
 
 | 版本 | 日期 | 重點 |
 |------|------|------|
+| 2.57.0 | 2026-12-17 | 立體玩具故事風引擎 `clay3d`；旁白重複唸檢查、字幕照詞語斷行 |
 | 2.54.0 | 2026-12-15 | 立體科技 HUD：真實截圖＋程式動畫、畫面不寫模擬／示意、逐字對時、絢麗立體元件 |
 | 2.52.0 | 2026-12-14 | Verify Content 3.2、G1–G8、科普簽核連動與複驗 |
 | 2.51.0 | 2026-12-14 | 6+1 視角聯合審片、`tech_qc.py` 毫秒級硬檢、紅綠燈自動改片與備份、`asset_library.py` 跨專案永久素材庫、呼吸感與品味沉澱 |

@@ -75,6 +75,9 @@ python <技能目錄>/scripts/preflight.py <專案>/youtube-publish.json
 
 預檢通過後提供簡短批次摘要：目標頻道、本次各支標題、主影片公開日期、各支 Shorts 的確切公開日期及台灣時間 20:00、附加字幕／縮圖／播放清單情況，接著執行。這個摘要不增設批准關卡。
 
+**發布前兩道聲音與字幕關卡（2.57.0）**：確認成片已通過 `scripts/build/narration_repeat_check.py`（重複唸 0 處）與 `scripts/build/subs_phrase.py check`（PASS）。沒有紀錄就先跑，不過就不發布。上架後才發現要改時，照 `references/character-quest-3d.md` 第十二節給使用者選擇；Facebook 與 Shorts 排程等主片網址確定後再做。
+
+
 ## 執行與交付
 
 優先檢查當前工具是否已有足以完成工作的 YouTube connector；沒有時使用 YouTube Studio 已登入的瀏覽器。瀏覽器擴充功能單次上傳有大小上限、而影片超過上限時，依 [references/studio-workflow.md](references/studio-workflow.md)「大檔案分段上傳」處理，不必請使用者手動選檔。先讀該環境實際適用的瀏覽器／電腦操作技能與工具文件；不假設任何固定工具存在、不以 HTTP 模擬登入、不抽取瀏覽器憑證。若檔案選取能力不可用，改用可用的桌面原生選檔；仍不可用則明確報告，不能把填好表單稱為上傳成功。
