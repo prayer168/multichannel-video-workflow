@@ -1,7 +1,7 @@
 ---
 name: multichannel-video-workflow
 metadata:
-  version: 2.57.1
+  version: 2.58.0
 description: 整合 Verify Content 逐鏡查證與八關驗收。 規劃、製作及上架「黑熊老師的自然教室」與「AI 觀測站」影片，涵蓋選題、查證、腳本、分鏡、配音、剪輯及上架文案。Claude Code 交付成片和文案；Codex 上架時製作縮圖、Shorts 封面與分享圖。依需求路由科普紀錄片、動態圖文、影片剪輯、縮圖和發布子技能。
 ---
 
@@ -9,7 +9,7 @@ description: 整合 Verify Content 逐鏡查證與八關驗收。 規劃、製�
 
 # 多頻道影片企劃與製作技能
 
-目前版本：2.57.1（2026-12-17）。**立體玩具風直式 Shorts**：`scripts/clay3d/vertical/` 用主片 3D 場景重新取景成直式，不裁切橫片；補上架實務（換片、縮圖、分頁休眠）。前一版 2.57.0（2026-12-17）：**立體玩具故事風原始程式與兩道成片關卡**：把《暖暖包不用搓》的角色動畫引擎與全部 47 幕收進 `scripts/clay3d/`；新增 `narration_repeat_check.py`（抓配音重複唸、唸錯）與 `subs_phrase.py`（字幕照詞語斷行並檢查），兩道都過才可交付。前一版 2.56.0（2026-12-17）：**立體玩具故事風**（`references/character-quest-3d.md`）：主題化為立體玩具主角闖關，兩頻道共用，AI Watch 編號 AW-4；依使用者指定，新影片選風格時優先列入候選。前一版 2.55.0（2026-12-16）：**四風格視覺矩陣擴充**：依四支高表現影片實證拆解，新增 `references/ai-watch-visual-styles.md`——AI 觀測站於深色「立體科技 HUD」（AW-1）外，補齊「清透工作檯實戰風」（AW-2：亮色文件樹＋紅綠 Diff 批註＋實測倍速膠囊＋3D 隱喻過場）與「暖米白雜誌榜單風」（AW-3：暖米白紙底＋立體紅字排名轉場＋頂部固定進度／星數抬頭＋單工具單隱喻＋中段里程碑卡）；同步擴充 `references/science-storytelling-playbook.md`，為自然教室新增「迷思翻案檔案模式」（膠捲劃線卡＋檔案座標抬頭＋側視／俯視雙視角動態圖解與實測進度條＋雙線索交叉驗證）與「純淨全幅紀錄片模式」（15–22 分鐘長片零 UI 雜訊留白與五層地理尺度推進）。前一版 2.54.1（2026-12-16）：**清除配音結尾爆音（必做）**：Gemini 音檔尾端的「AI 產生」標記會被當成聲音播成滿刻度爆音；產生端、檢查工具與混音三處都會擋，規則見 `references/fixed-settings.md` 第一節。2.54.0（2026-12-15）：**立體科技 HUD 動態影片**（`references/hud3d-motion.md`、`scripts/hud3d/`）。2.53.0：**科普高留存敘事與視覺升級**（`references/science-storytelling-playbook.md`、S1–S4 與 T1–T4）。2.52.0（2026-12-14）：影片八關查證。2.51.0 **6+1 視角審片＋紅綠燈改片＋永久智能素材庫＋品味沉澱**（`scripts/build/tech_qc.py`、`scripts/asset_library.py`）。2.50.0（2026-12-11）：**一律不用短網址**。2.49.1～2.46.0 規則與完整版本歷史保留在 `CHANGELOG.md`，本檔只留現行規則。
+目前版本：2.58.0（2026-12-17）。**立體玩具角色素材庫**：新增 `references/character-library.md`，收錄使用者核可的 Q版《滑鼠放假》角色組（小滑、小手、小麥、聲音泡泡、畫面小相片、小黑熊）與《暖暖包不用搓》角色組，附程式 `scripts/clay3d/cast.js`、角色圖與約 17 秒完整演出範例；旁白檢查會抓語音自己加的贅字。前一版 2.57.1（2026-12-17）：**立體玩具風直式 Shorts**：`scripts/clay3d/vertical/` 用主片 3D 場景重新取景成直式，不裁切橫片；補上架實務（換片、縮圖、分頁休眠）。前一版 2.57.0（2026-12-17）：**立體玩具故事風原始程式與兩道成片關卡**：把《暖暖包不用搓》的角色動畫引擎與全部 47 幕收進 `scripts/clay3d/`；新增 `narration_repeat_check.py`（抓配音重複唸、唸錯）與 `subs_phrase.py`（字幕照詞語斷行並檢查），兩道都過才可交付。前一版 2.56.0（2026-12-17）：**立體玩具故事風**（`references/character-quest-3d.md`）：主題化為立體玩具主角闖關，兩頻道共用，AI Watch 編號 AW-4；依使用者指定，新影片選風格時優先列入候選。前一版 2.55.0（2026-12-16）：**四風格視覺矩陣擴充**：依四支高表現影片實證拆解，新增 `references/ai-watch-visual-styles.md`——AI 觀測站於深色「立體科技 HUD」（AW-1）外，補齊「清透工作檯實戰風」（AW-2：亮色文件樹＋紅綠 Diff 批註＋實測倍速膠囊＋3D 隱喻過場）與「暖米白雜誌榜單風」（AW-3：暖米白紙底＋立體紅字排名轉場＋頂部固定進度／星數抬頭＋單工具單隱喻＋中段里程碑卡）；同步擴充 `references/science-storytelling-playbook.md`，為自然教室新增「迷思翻案檔案模式」（膠捲劃線卡＋檔案座標抬頭＋側視／俯視雙視角動態圖解與實測進度條＋雙線索交叉驗證）與「純淨全幅紀錄片模式」（15–22 分鐘長片零 UI 雜訊留白與五層地理尺度推進）。前一版 2.54.1（2026-12-16）：**清除配音結尾爆音（必做）**：Gemini 音檔尾端的「AI 產生」標記會被當成聲音播成滿刻度爆音；產生端、檢查工具與混音三處都會擋，規則見 `references/fixed-settings.md` 第一節。2.54.0（2026-12-15）：**立體科技 HUD 動態影片**（`references/hud3d-motion.md`、`scripts/hud3d/`）。2.53.0：**科普高留存敘事與視覺升級**（`references/science-storytelling-playbook.md`、S1–S4 與 T1–T4）。2.52.0（2026-12-14）：影片八關查證。2.51.0 **6+1 視角審片＋紅綠燈改片＋永久智能素材庫＋品味沉澱**（`scripts/build/tech_qc.py`、`scripts/asset_library.py`）。2.50.0（2026-12-11）：**一律不用短網址**。2.49.1～2.46.0 規則與完整版本歷史保留在 `CHANGELOG.md`，本檔只留現行規則。
 
 已核定片尾：AI Watch 四種主題片尾與自然教室熊掌片尾的正式路徑、來源及核定範圍見 `assets/brand-approved/v1/README.md`。其他獨立品牌資產依各頻道設定檔判定，不由片尾核定推導。
 
@@ -19,6 +19,7 @@ description: 整合 Verify Content 逐鏡查證與八關驗收。 規劃、製�
 - `references/science-storytelling-playbook.md`：**科普高留存敘事與視覺製作手冊**（2.55.0）——四大科普敘事模型（S1–S4）、反直覺數字日常尺度換算、全片視覺錨點母圖＋左上角章節進度膠囊、重大反轉極簡大字轉折卡、中段互動鉤子、10 秒懸念橋接結尾、誠實說明欄，以及兩種進階視覺模式（迷思翻案檔案模式／純淨全幅紀錄片模式）；自然教室科普企劃與腳本必讀
 - `references/ai-watch-visual-styles.md`：**AI Watch 視覺風格手冊**（2.55.0）——AI 觀測站四大主力風格矩陣（AW-4 見 `references/character-quest-3d.md`；AW-1 深色立體科技 HUD／AW-2 清透工作檯實戰風／AW-3 暖米白雜誌榜單風），含雙軌錄屏與文件樹 Diff 批註、實測倍速膠囊、暖米白排名進度抬頭與單工具單隱喻分鏡規範；AI Watch 深度實戰或 Top N 盤點片必讀
 - `scripts/build/narration_repeat_check.py`、`scripts/build/subs_phrase.py`：**所有影片必跑**（2.57.0）——前者比對聲音與逐字稿，找出重複唸、多唸與數字唸錯；後者產生並檢查字幕斷行
+- `references/character-library.md`：**立體玩具角色素材庫**（2.58.0）——使用者核可的自有角色、呼叫方式、不可改的特徵、新增角色步驟；用立體玩具故事風、設計角色或請 Codex 做角色縮圖時必讀
 - `references/character-quest-3d.md`：**立體玩具故事風**（2.56.0；2.57.0 補引擎 `scripts/clay3d/`、演技寫法、一鍵渲染與上架後改錯）——參考自有成片《暖暖包不用搓》：擬人主角、闖關結構、視覺規格、真實錄影放進玩具世界的方法、兩頻道右下角識別與驗收；新影片選風格時、或使用者要求暖暖包片風格時必讀
 - `references/hud3d-motion.md`：**立體科技 HUD 動態影片**（2.54.0）——真實截圖取得與標註、畫面不寫「模擬／示意」時的誠實畫法、逐字對時、立體動畫引擎 `scripts/hud3d/`、抽格驗收與踩坑；AI Watch 選用 AW-1（工具、設定、資安、新聞題，或使用者要求深色科技感、絢麗、立體動畫）時必讀
 - `references/science-animation-physics.md`：**科學動畫元件與物理原則驗證**（2.47.0）——旁白講到就演出、風流線／地球自轉與受光／3D 光錐／影子／寫實地形的正確畫法、`physics_checks.mjs` 自我測試、語音辨識分句對齊、Shorts 直式取景；所有科普影片製作與驗收必讀

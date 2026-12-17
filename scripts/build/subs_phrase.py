@@ -109,7 +109,9 @@ def make(a):
     txt = open(a.text, encoding='utf-8-sig').read(); asr = json.load(open(a.asr)); L = lines(txt, a.maxl); at = times(txt, asr)
     segs = [(s[0], s[1]) for s in asr]; n = 0; C = []
     for l in L:
-        k = len(han(l)); s = at(n); e = at(n + k - 1) + .22; n += k; C.append([s - .05, e, clean(l)])
+        k = len(han(l)); s = at(n); e = at(n + k - 1) + .22; n += k
+        if re.search(r'[A-Za-z0-9][^A-Za-z0-9]*$', l): e = max([e] + [y for x, y in segs if x - .2 <= s and e < y < e + 2.5][:1])   # 英文結尾沒有逐字時間，延到人聲停
+        C.append([s - .05, e, clean(l)])
     for i, c in enumerate(C):                         # 句尾延到人聲停的地方，下一行緊接就相連
         nx = C[i + 1][0] if i + 1 < len(C) else 1e9
         c[1] = min(nx - .02, max(c[1] + .25, c[0] + .7)) if nx - c[1] > .05 else nx - .02

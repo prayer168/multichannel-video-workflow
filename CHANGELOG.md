@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.58.0 — 2026-12-17
+
+依使用者指示，把核可的角色寫進素材庫：
+- 新增 `references/character-library.md`：《滑鼠放假》Q版角色組與《暖暖包不用搓》角色組的呼叫方式、代表意義、不可改特徵、使用規則、新增步驟。
+- 新增 `scripts/clay3d/cast.js`（Q版角色）、`scripts/clay3d/examples/mouse-holiday/`（演出範例）、`assets/characters/clay3d/`（角色一覽與定裝圖）。
+- `scripts/build/narration_repeat_check.py`：語音自己加的贅字列為不通過；支援 sense-voice 模型，沒有逐字時間的模型會直接說明。
+- `scripts/build/subs_phrase.py`：英文結尾的字幕延到人聲停，不再提早消失。
+- `tests/test_narration_filler.py`：贅字檢查測試。
+
 ## 2.57.1 — 2026-12-17
 
 把《暖暖包不用搓》三支 Shorts／Reels 的做法與換片經驗寫回技能。
