@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.56.0 — 2026-12-17
+
+依使用者指定，以自有成片《暖暖包不用搓》作為之後新影片可參考的風格：
+- 新增 `references/character-quest-3d.md`：立體玩具主角、闖關結構、視覺規格、動作節奏、真實錄影放進場景的方法、與固定設定的關係、流程與驗收。依據為成片靜止畫面取樣；聲音與原始場景程式待補。
+- `references/ai-watch-visual-styles.md`、`profiles/ai-watch.md`：AI Watch 風格矩陣擴為四種，新增 AW-4。
+- `references/guided-production.md`：第 3 階段優先把本風格列入候選，仍由使用者選定。
+- 右下角識別依頻道分流不變：自然教室小熊掌、AI Watch 講課角色。
+
 ## 2.55.0 — 2026-12-16
 
 依使用者核定之 Phase 1 升級計畫（實證拆解四支高表現參考影片後擴充雙頻道視覺風格矩陣）：

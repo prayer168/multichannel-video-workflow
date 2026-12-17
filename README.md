@@ -1,11 +1,17 @@
 # multichannel-video-workflow
 
-2.55.0（2026-12-16） 擴充雙頻道四種實證視覺風格：AI Watch 新增「清透工作檯實戰風（AW-2）」與「暖米白雜誌榜單風（AW-3）」（`references/ai-watch-visual-styles.md`），與深色「立體科技 HUD（AW-1）」組成三風格矩陣；自然教室於 `references/science-storytelling-playbook.md` 擴充「迷思翻案檔案模式」與「純淨全幅紀錄片模式」。前一版 2.54.1（2026-12-16）清除配音結尾爆音（產生、檢查、混音三道關卡）；2.54.0 新增立體科技 HUD 動態影片；2.53.0 納入科普高留存敘事與視覺製作手冊（S1–S4 與 T1–T4）。每次製片依 [跨頻道驗證](references/verify-video.md) 自動調用 Verify Content，沿用既有固定設定、審片與發布權限。
+2.56.0（2026-12-17） 新增兩頻道共用的「立體玩具故事風」（`references/character-quest-3d.md`，AI Watch 編號 AW-4）。前一版 2.55.0（2026-12-16）擴充雙頻道四種實證視覺風格：AI Watch 新增「清透工作檯實戰風（AW-2）」與「暖米白雜誌榜單風（AW-3）」（`references/ai-watch-visual-styles.md`），與深色「立體科技 HUD（AW-1）」組成三風格矩陣；自然教室於 `references/science-storytelling-playbook.md` 擴充「迷思翻案檔案模式」與「純淨全幅紀錄片模式」。前一版 2.54.1（2026-12-16）清除配音結尾爆音（產生、檢查、混音三道關卡）；2.54.0 新增立體科技 HUD 動態影片；2.53.0 納入科普高留存敘事與視覺製作手冊（S1–S4 與 T1–T4）。每次製片依 [跨頻道驗證](references/verify-video.md) 自動調用 Verify Content，沿用既有固定設定、審片與發布權限。
 
 > 以案例式、生活化和可跟做的教學結構，規劃與製作「黑熊老師的自然教室」或「AI 觀測站（AI Watch）」影片。使用獨立的頻道設定檔管理受眾、選題、查證、語氣與品牌影音。
 > A channel-aware YouTube production skill for Black Bear Teacher's Nature Classroom and AI Watch.
 
-**Version:** 2.55.0（2026-12-16）
+**Version:** 2.56.0（2026-12-17）
+
+## 2.56.0：立體玩具故事風
+
+- 參考自有成片《暖暖包不用搓》，把主題做成立體玩具主角，用闖關故事講解；真實錄影與截圖放進場景中的螢幕。
+- 新影片選風格時優先列入候選，仍由使用者選定。
+- 規則：[references/character-quest-3d.md](references/character-quest-3d.md)。
 
 ## 2.55.0：雙頻道四風格視覺矩陣擴充
 
