@@ -4,10 +4,10 @@
 Summarize the video's confirmed promise in one sentence; state the audience's unanswered question. Distinguish proof (video/transcript/source) from conjecture. Identify one of: wow, why, experiment, result, contrast, problem-solution, verification, tutorial.
 
 ## Candidate separation
-- A: strongest real visual event or result.
-- B: question/mystery or mechanism composition.
-- C: challenge/verification or comparison composition.
-Change framing, focal element, and implied question between A/B/C.
+- A（方案 1｜極端左右對比型）：斜切或中線二分＋箭頭，對照基準／舊法／平地（具體實測值）vs 極端條件／高山／AI 成品（留懸念如 `??°C` 或驚豔成品），搭配冷暖或明暗強反差與 4–6 字亮黃主標。
+- B（方案 2｜反直覺實測特寫型）：壓暗虛化背景＋前景單一主角佔 50%–60%（科普放實拍物件＋儀器螢幕 `??°C`；AI 教學放放大後的真實成品＋工具 Logo，禁用泛濫發光機器人與全螢幕密字截圖），配左上角地點／工具標籤與左下角 2 行撞色大字。
+- C（方案 3｜主持人情緒＋破除迷思型）：左半部主持人真實高張力表情（驚訝／疑惑，視線引導看向物件或右側文字），右半部深色漸層留白配 2 行超大粗字（白字破迷思＋亮黃字拋懸念）。
+Change framing, focal element, and implied question between A/B/C. Keep bottom-right clear for YouTube duration badge, text within 4–8 Traditional Chinese characters, and legible at ~200px mobile width.
 
 ## Four high-CTR science thumbnail archetypes (v2.53.0, for `blackbear-science`)
 When designing A/B/C concepts for natural science videos, select at least 2 distinct archetypes from the 4 proven high-CTR visual patterns below:
