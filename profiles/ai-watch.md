@@ -51,7 +51,7 @@
 - 代表預覽確認後才做整支；沒有實測就不說「我實測」，需要示範操作時仍依 `../references/real-test-workflow.md` 用真實錄影。
 
 ## 品牌影音
-- **2026-10-06 使用者定案（優先於下列舊規則）**：片頭、配音、背景音樂與黑熊老師講課角色一律依 `../references/fixed-settings.md`。AI Watch 也使用黑熊老師片頭（`assets/brand-approved/v1/blackbear-science/intro/`）、Achird 固定 Style、原創 lo-fi 配樂，並在右下角疊加黑熊老師講課（`scripts/build/bear_presenter.py`）。先前「AI Watch 不借用自然教室熊掌／黑熊素材」的限制因此取消。
+- **2026-10-06 使用者定案（優先於下列舊規則）**：片頭、配音、背景音樂與黑熊老師講課角色一律依 `../references/fixed-settings.md`。AI Watch 也使用黑熊老師片頭（`assets/brand-approved/v1/blackbear-science/intro/`）、Achird 固定 Style、原創 lo-fi 配樂，並在右下角疊加黑熊老師講課（`scripts/build/bear_presenter.py`）。**2026-12-17 起，立體玩具故事風（AW-4）右下角改放小熊掌，不疊講課角色**（fixed-settings.md 第四節）。先前「AI Watch 不借用自然教室熊掌／黑熊素材」的限制因此取消。
 - 片尾：2026-10-02 使用者核定四支主題片尾，正式路徑 `assets/brand-approved/v1/ai-watch/outros/<主題>/outro.mp4`，主題為 trends、tools、coding、opensource，每支六秒、含音樂。依主要題材選一支，以 `scripts/build/append_outro.py` 後製接入（build.py 沒有 outro／outro_audio 欄位）。
 - 浮水印：有黑熊老師講課時不疊浮水印，`watermark` 填 `assets/common/watermark_transparent_1920x1080.png`（或工作區同名檔）。
 - AI Watch 原創 Logo 片頭、通用片尾、音床草案仍留在 `assets/brand-drafts/`，不自動啟用。

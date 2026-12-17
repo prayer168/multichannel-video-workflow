@@ -23,9 +23,15 @@
 
 - 動作一律用 `play(g,t,{m:[[秒,'情緒'],…],p:[[秒,x,y,z],…],s:大小})`。`cast.js` 另外加了兩個情緒：`hush`（兩手摀嘴）、`pull`（拉行李箱）。
 - `think` 用在小滑身上眉毛會像生氣；要表現「在想」改用 `idle` 加停頓。
-- 完整演出範例：`scripts/clay3d/examples/mouse-holiday/`（`pv07.js`：泡泡與相片上輸送帶、官方文件畫重點、講師嘴型跟著人聲）。
+- 完整演出範例：`scripts/clay3d/examples/mouse-holiday/`（`pv07.js`：泡泡與相片上輸送帶、官方文件畫重點）。
 
-## 二、《暖暖包不用搓》角色組
+## 二、品牌識別：小熊掌
+
+![小熊掌](../assets/common/paw/小熊掌_原檔.png)
+
+兩頻道共用的右下角標誌，不是會動的角色。縮小到 104 px 放右下角，不重畫、不換色。用法見 [assets/common/paw/README.md](../assets/common/paw/README.md)。
+
+## 三、《暖暖包不用搓》角色組
 
 程式在 `scripts/clay3d/kit2.js`、`chr.js`，演出範例在 `scripts/clay3d/examples/handwarmer/`。
 
@@ -39,14 +45,14 @@
 
 同一支影片只用一種小黑熊：Q版配 Q版角色，原版配暖暖包組。
 
-## 三、使用規則
+## 四、使用規則
 
 1. 角色都是自有原創，權利分級 T0，兩頻道都可用；名字、主色、固定配件全片一致。
-2. 右下角講課角色仍依 `fixed-settings.md`；場景裡不可再出現第二個黑熊老師。
+2. 右下角放小熊掌（`assets/common/paw/`，依 `fixed-settings.md` 第四節），不疊黑熊老師講課角色。
 3. 不加入別家產品的 Logo、吉祥物或外觀；產品只放真實截圖。
 4. 給 Codex 做縮圖時，附上本頁的角色圖當參考，並寫明「不可改特徵」那一欄。
 
-## 四、新增角色的步驟
+## 五、新增角色的步驟
 
 1. 先做一張角色一覽和主角定裝圖（正面、側面、背面、開心、嚇到、難過），請使用者看。
 2. 使用者核可後才收進來：程式放 `scripts/clay3d/`，圖放 `assets/characters/clay3d/`，並在本頁加一列。

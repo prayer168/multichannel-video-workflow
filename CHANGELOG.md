@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.58.1 — 2026-12-17
+
+依使用者指示，右下角改用小熊掌並收進素材：
+- 新增 `assets/common/paw/`：小熊掌原檔、1920×1080 疊加圖與用法。
+- `references/fixed-settings.md` 第四節、`character-quest-3d.md`、`character-library.md`、`subtitle-style.md`、`ai-watch-visual-styles.md`、`profiles/ai-watch.md`：AI Watch 立體玩具故事風（AW-4）改放小熊掌，不疊講課角色；AW-1～AW-3 不變。
+- `scripts/clay3d/examples/mouse-holiday/`：範例改用小熊掌，移除講課角色與嘴型檔。
+
 ## 2.58.0 — 2026-12-17
 
 依使用者指示，把核可的角色寫進素材庫：

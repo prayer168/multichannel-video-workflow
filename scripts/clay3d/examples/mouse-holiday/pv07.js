@@ -1,7 +1,6 @@
-import*as K from'./kit2.js';import*as C from'./cast.js';import LIP from'./lip.json';
+import*as K from'./kit2.js';import*as C from'./cast.js';
 const{T,V,G,at,box,mat,studio,camera,play,tag,el,P,back,io,mix,cl,win,q,txt,pulse,prj}=K;
-// 講師：嘴型跟著人聲音量、每句換手勢
-const lecturer=()=>{document.querySelector('.paw').remove();const N=['a0','a1','a2','b0','b1','b2','f0','g0'],d=el('',N.map(n=>`<img src="img/bear_${n}.png" style="position:absolute;left:0;top:0;width:349px;height:330px;visibility:hidden">`).join(''));d.style.transformOrigin='0 0';const I=Object.fromEntries(N.map((n,i)=>[n,d.children[i]]));return(t,pose)=>{const f=Math.floor(t*30),v=Math.max(LIP[f]||0,(LIP[f+1]||0)*.8),op=v>.20&&Math.floor(t*7.5)%3!=2;const k=pose=='x'?(op?'f0':'g0'):(op?'a':'b')+pose;for(const n in I)I[n].style.visibility=n==k?'visible':'hidden';d.show(1,1552,742+2*Math.sin(t*2.2))}};
+// 右下角只放核定小熊掌（index.html 的 .paw，104 px、右 28、下 24、透明度 92%）
 export const make=(belt,post,monitor)=>({r:[0,17.1],f(){
  const X=studio({sky:0xbfdcf2,low:0x8dbbdb,floor:0x8fb8cc,key:0xffecd2,ki:2.5,amb:.9,fov:30}),{S,cam}=X;
  const tV=q('你的聲音'),tS=q('主螢幕的'),tGo=q('一直送到'),tG=q('Google'),tK=q('重點'),tA=q('「一直」'.replace(/[「」]/g,''),2),tH=q('一句話'),tE=q('它也還在送'),tO=q('官方'),tM=q('主螢幕最多'),t1=q('一張');
@@ -9,10 +8,10 @@ export const make=(belt,post,monitor)=>({r:[0,17.1],f(){
  const sg=G(box(.16,2.6,.16,mat(0x9a6a3c,.8),0,1.3,0,.04));const b1=txt('第一條路',2.3,.72,{bg:'#e0693f',fg:'#fff6e6',r:.22});b1.position.set(0,2.75,.12);sg.add(b1,box(2.34,.76,.12,mat(0xb94f2a,.7),0,2.75,.04,.08));S.add(sg);
  const v=2,sp=1,n=8,IT=[...Array(n)].map((_,i)=>i%2?C.photo(S,i>>1):C.bubble(S)),D=t=>{const u=Math.max(0,t-tGo),r=.5;return v*(u<r?u*u/2/r:u-r/2)};
  const c0=21-D(t1)/sp;                                   // 讓「一張」那一刻剛好送出一張相片；相片間隔 2*sp/v = 1 秒
- const lec=lecturer(),la=tag('你的聲音','blue'),lb=tag('主螢幕的畫面','green'),big=el('say','一直'),g1=tag('沒說話，也在送','hot'),g2=el('alt','<span>主螢幕，最多每秒</span><b style="min-width:0;color:#ffc45a;font-size:84px">1</b><span>張</span>');big.style.fontSize='150px';big.style.color='#ffd45c';
+ const la=tag('你的聲音','blue'),lb=tag('主螢幕的畫面','green'),big=el('say','一直'),g1=tag('沒說話，也在送','hot'),g2=el('alt','<span>主螢幕，最多每秒</span><b style="min-width:0;color:#ffc45a;font-size:84px">1</b><span>張</span>');big.style.fontSize='150px';big.style.color='#ffd45c';
  const doc=el('',`<div style="position:relative;width:1216px;padding:14px;border-radius:30px;background:#fff6e6;box-shadow:0 18px 50px #0007"><div style="position:relative;width:1188px;height:328px;border-radius:18px;overflow:hidden"><img src="img/official_crop.png" style="width:1188px;display:block"><i class=m1></i><i class=m2></i><i class=m3></i></div></div>`);
  const k=1188/1024,mk=(s,x,y,w,hh)=>{const m=doc.querySelector(s);m.style.cssText=`position:absolute;left:${x*k}px;top:${y*k}px;width:${w*k}px;height:${hh*k}px;background:#ffd400;mix-blend-mode:multiply;border-radius:6px;transform-origin:0 50%`;return m};
- const m1=mk('.m1',43,139,381,31),m2=mk('.m2',832,173,104,31),m3=mk('.m3',43,207,172,31);const src=el('src','來源：Opensky 官方文件 SECURITY.md（v0.8.0）');
+ const m1=mk('.m1',43,139,381,31),m2=mk('.m2',832,173,104,31),m3=mk('.m3',43,207,185,31);const src=el('src','來源：Opensky 官方文件 SECURITY.md（v0.8.0）');
  const Cm=camera(cam,[[0,[-2.5,3.1,11.6],[-2.5,2.35,0]],[1.9,[-2.4,3.1,11.9],[-2.4,2.35,0]],[3.3,[-.1,3.9,17.6],[.05,2.82,0]],[tK-.2,[0,3.8,17.0],[.1,2.80,0]],[tK+1.0,[-.2,3.6,16.3],[-.1,2.78,0]],[tO-.5,[-.2,3.6,16.1],[-.1,2.78,0]],[tO+.5,[-.1,4.0,17.8],[.05,3.45,0]],[17.1,[-.1,4.0,17.5],[.05,3.42,0]]]);
  return t=>{Cm(t);
   play(h,t,{m:[[0,'wave'],[q('Gemini')-.2,'happy'],[tV-.25,'cheer'],[tS,'happy'],[tG-.1,'idle'],[tK+.1,'idle'],[tH-.15,'hush'],[tM-.1,'shock'],[t1+.15,'sad']],p:[[0,-5.45,0,1.5]],s:1.14});h.tail(t+1);
@@ -34,4 +33,4 @@ export const make=(belt,post,monitor)=>({r:[0,17.1],f(){
   g1.show(P(t,tH+.05,.25),110,70);g2.show(P(t,tM,.25),110,190);
   const kd=io(P(t,tO-.05,.45));doc.show(Math.min(1,kd*1.6),636,70-(1-kd)*420);src.show(P(t,tO+.45,.25),1222,440);
   m1.style.transform=`scaleX(${io(P(t,tO+.45,.5))})`;m2.style.transform=`scaleX(${io(P(t,tM+.15,.3))})`;m3.style.transform=`scaleX(${io(P(t,tM+.42,.5))})`;
-  lec(t,t<2.6?0:t<tK?1:t<tH-.3?'x':t<tO?2:0);X.go(t)}}});
+  X.go(t)}}});
