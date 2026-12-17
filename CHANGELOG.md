@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.57.1 — 2026-12-17
+
+把《暖暖包不用搓》三支 Shorts／Reels 的做法與換片經驗寫回技能。
+- 新增 `scripts/clay3d/vertical/`：用主片的 3D 場景重新取景成 1080×1920，標籤自動移進直式安全範圍；附剪輯、混音範例。
+- `scripts/clay3d/lib.js`、`kit2.js`：加入 `view(cam)` 掛點，橫式輸出不變。
+- `references/character-quest-3d.md`：第十二節補換片順序，新增第十三節直式 Shorts。
+- `youtube-publish/references/studio-workflow.md`：補分頁休眠、使用者自行貼路徑選檔、上傳後再回填文案的做法。
+
 ## 2.57.0 — 2026-12-17
 
 依使用者指示，把《暖暖包不用搓》的做法與上架後的修正寫進技能（接在 2.56.0 的風格規格之後，補上它標示「待補」的原始程式）。

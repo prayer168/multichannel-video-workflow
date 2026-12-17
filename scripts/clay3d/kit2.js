@@ -1,5 +1,5 @@
-import{T,V,cl,mix,P,io,out,back,pulse,rnd,n3,fb,R,cv,env,comp,pts,el,prj}from'./lib.js';import{chr,face,limb,oxy,saltCube,dropGeo,waterMat,hop,sq,flame,o2mat}from'./chr.js';import{RoundedBoxGeometry as RB}from'three/examples/jsm/geometries/RoundedBoxGeometry.js';import CUE from'./cue.json';import tw from'taiwan-atlas/nation-10t.json';import{feature}from'topojson-client';
-export{T,V,cl,mix,P,io,out,back,pulse,rnd,n3,fb,R,cv,env,comp,pts,el,prj,chr,face,limb,oxy,saltCube,dropGeo,waterMat,hop,sq,flame,RB};
+import{T,V,cl,mix,P,io,out,back,pulse,rnd,n3,fb,R,cv,env,comp,pts,el,prj,view}from'./lib.js';import{chr,face,limb,oxy,saltCube,dropGeo,waterMat,hop,sq,flame,o2mat}from'./chr.js';import{RoundedBoxGeometry as RB}from'three/examples/jsm/geometries/RoundedBoxGeometry.js';import CUE from'./cue.json';import tw from'taiwan-atlas/nation-10t.json';import{feature}from'topojson-client';
+export{view,T,V,cl,mix,P,io,out,back,pulse,rnd,n3,fb,R,cv,env,comp,pts,el,prj,chr,face,limb,oxy,saltCube,dropGeo,waterMat,hop,sq,flame,RB};
 export const win=(t,a,b,i=.3,o=.25)=>Math.min(P(t,a,i),1-P(t,b-o,o)),wob=(t,f,a)=>Math.sin(t*f)*a,m3=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
 let R0=0,R1=1e9;export const range=(a,b)=>{R0=a;R1=b};
 // film time when a phrase is spoken inside this scene
@@ -20,7 +20,7 @@ const fl=new T.Mesh(new T.PlaneGeometry(200,120),new T.MeshStandardMaterial({col
 const hot=new T.PointLight(0xff7a28,0,12,1.6);S.add(hot);const C=comp(S,cam,bloom);R.toneMappingExposure=1.12;C.g.uniforms.sat.value=1.28;
 return{S,cam,key:kl,hot,fl,bk,col:(a,b,f)=>{A.set(a);B_.set(b);f!=null&&fl.material.color.set(f)},go:t=>{C.g.uniforms.t.value=t;C.render()}}};
 // camera keys in film time: [t,[pos],[look]]
-export const camera=(cam,K)=>t=>{let i=0;while(i<K.length-1&&K[i+1][0]<=t)i++;const a=K[i],b=K[Math.min(i+1,K.length-1)],k=a==b?0:(x=>x*x*(3-2*x))(cl((t-a[0])/(b[0]-a[0])));const p=m3(a[1],b[1],k),l=m3(a[2],b[2],k);cam.position.set(p[0]+Math.sin(t*.7)*.04,p[1]+Math.sin(t*.9+1)*.03,p[2]);cam.lookAt(...l)};
+export const camera=(cam,K)=>t=>{let i=0;while(i<K.length-1&&K[i+1][0]<=t)i++;const a=K[i],b=K[Math.min(i+1,K.length-1)],k=a==b?0:(x=>x*x*(3-2*x))(cl((t-a[0])/(b[0]-a[0])));const p=m3(a[1],b[1],k),l=m3(a[2],b[2],k);cam.position.set(p[0]+Math.sin(t*.7)*.04,p[1]+Math.sin(t*.9+1)*.03,p[2]);cam.lookAt(...l);view(cam)};
 // ---- acting. mood(t) -> pose + face
 const A=(aL,aR,f,o={})=>({aL,aR,f,s:0,ln:0,up:0,ry:0,st:null,sit:0,...o});export const MOOD={
 idle:t=>A([-.35,-.5,.2],[.35,-.5,.2],{o:1,m:1},{s:wob(t,2.4,.015)}),

@@ -23,3 +23,13 @@ python ev.py
 | `ev.py`／`sfx.py` | 從畫面自動抓出「誰在何時出現、換表情」，配上有音高的可愛音效 |
 
 情緒：idle wave cheer shock happy dance tired sad sleep think relax dizzy point pointL no squash proud cold hug smug sit angry。
+
+## 直式 Shorts（`vertical/`，2.57.1）
+
+用主片的 3D 場景**重新取景**成 1080×1920，不把橫片縮小或裁切；文字標籤會自動移進直式安全範圍、避免重疊。
+
+1. 複製主片的動畫資料夾，用 `vertical/lib.js`、`vertical/index.html` 蓋掉同名檔，放入 `vertical/shorts.py`，重新 `npm run build`。
+2. 場景若自己寫 `cam.lookAt(...)`（沒用 `camera()`），後面要加 `view(cam)`，否則角色會被拉長。
+3. `shorts.py` 的 `P`：每支取用主片哪幾段（起、迄秒）和兩行大標題。`win.json`：每幕的取景 `[時間, 中心x, 中心y, 寬]`；單一角色寬約 1000–1100，左右對照約 1700–2060。
+4. `python shorts.py look A 18` 先看 18 格；`python shorts.py render A 0/4` 分段算圖。
+5. 旁白從**修正後的旁白總軌**剪，混音參考 `mix_example.py`；同樣要過 `narration_repeat_check.py` 與 `subs_phrase.py check --maxl 12`。
