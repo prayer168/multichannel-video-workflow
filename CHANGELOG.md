@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.59.0 — 2026-12-19
+
+依使用者指示，拆解七支高流量科普片並把可轉用的手法寫進技能：
+- 新增 `references/seven-video-viral-science-analysis.md`：數據快照、逐片畫面觀察、可轉用與不採用的手法（抽樣分析，未取得逐字稿與留言）。
+- `references/science-storytelling-playbook.md`：敘事模型擴為 S1–S5（新增 S5 任務倒數驚險型）；新增第八節「證據前置與任務敘事」——證據角標系統、資料地圖冷開場、一手證據直出；原第八節品牌界線改為第九節。
+- `references/longform-beat-sheet.md`：敘事模型加 S5；新增 10–12 分鐘短版節拍表（11:00、約 2,730 字，實驗用）。
+- `references/seo.md`：新增自然教室三種科普標題句型（故事懸念＋具體數字、為什麼不可能／為什麼不、如果……會怎樣）；英文配音音軌列為待評估。
+- `motion-explainer-workflow`（0.11.0）：新增 `references/data-map-and-evidence-hud.md`，EvidenceHUD、DataMapOpener、SourcePen 三個元件規格；元件與樣片待建。
+
 ## 2.58.2 — 2026-12-18
 
 依使用者指示，將主影片高點擊縮圖三方案與標題互補格式寫入上架與縮圖子技能：

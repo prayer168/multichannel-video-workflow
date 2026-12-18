@@ -1,11 +1,19 @@
 # multichannel-video-workflow
 
-2.58.2（2026-12-18） 於 `youtube-publish/SKILL.md` 與 `youtube-thumbnail-strategist/references/strategy-and-scoring.md` 新增主影片縮圖三款預設方案（極端左右對比／反直覺實測特寫／主持人情緒＋破除迷思）與「標題 × 縮圖不重複」互補格式。前一版 2.58.1（2026-12-17） 小熊掌列為兩頻道共用素材（`assets/common/paw/`），AI Watch 立體玩具故事風右下角改放小熊掌。前一版 2.58.0（2026-12-17） 新增立體玩具角色素材庫（`references/character-library.md`）與《滑鼠放假》Q版角色組。前一版 2.57.1（2026-12-17） 新增立體玩具故事風的直式 Shorts 工具（`scripts/clay3d/vertical/`）與上架後換片的實務。前一版 2.57.0（2026-12-17） 收錄立體玩具故事風的原始動畫引擎與 47 幕範例（`scripts/clay3d/`），並把「旁白重複唸檢查」「字幕照詞語斷行」列為成片關卡。前一版 2.56.0（2026-12-17） 新增兩頻道共用的「立體玩具故事風」（`references/character-quest-3d.md`，AI Watch 編號 AW-4）。前一版 2.55.0（2026-12-16）擴充雙頻道四種實證視覺風格：AI Watch 新增「清透工作檯實戰風（AW-2）」與「暖米白雜誌榜單風（AW-3）」（`references/ai-watch-visual-styles.md`），與深色「立體科技 HUD（AW-1）」組成三風格矩陣；自然教室於 `references/science-storytelling-playbook.md` 擴充「迷思翻案檔案模式」與「純淨全幅紀錄片模式」。前一版 2.54.1（2026-12-16）清除配音結尾爆音（產生、檢查、混音三道關卡）；2.54.0 新增立體科技 HUD 動態影片；2.53.0 納入科普高留存敘事與視覺製作手冊（S1–S4 與 T1–T4）。每次製片依 [跨頻道驗證](references/verify-video.md) 自動調用 Verify Content，沿用既有固定設定、審片與發布權限。
+2.59.0（2026-12-19） 依七支高流量科普片拆解，新增 S5 任務倒數驚險型、證據角標系統、資料地圖冷開場、一手證據直出、10–12 分鐘短版節拍與三種科普標題句型（`references/seven-video-viral-science-analysis.md`）。前一版 2.58.2（2026-12-18） 於 `youtube-publish/SKILL.md` 與 `youtube-thumbnail-strategist/references/strategy-and-scoring.md` 新增主影片縮圖三款預設方案（極端左右對比／反直覺實測特寫／主持人情緒＋破除迷思）與「標題 × 縮圖不重複」互補格式。前一版 2.58.1（2026-12-17） 小熊掌列為兩頻道共用素材（`assets/common/paw/`），AI Watch 立體玩具故事風右下角改放小熊掌。前一版 2.58.0（2026-12-17） 新增立體玩具角色素材庫（`references/character-library.md`）與《滑鼠放假》Q版角色組。前一版 2.57.1（2026-12-17） 新增立體玩具故事風的直式 Shorts 工具（`scripts/clay3d/vertical/`）與上架後換片的實務。前一版 2.57.0（2026-12-17） 收錄立體玩具故事風的原始動畫引擎與 47 幕範例（`scripts/clay3d/`），並把「旁白重複唸檢查」「字幕照詞語斷行」列為成片關卡。前一版 2.56.0（2026-12-17） 新增兩頻道共用的「立體玩具故事風」（`references/character-quest-3d.md`，AI Watch 編號 AW-4）。前一版 2.55.0（2026-12-16）擴充雙頻道四種實證視覺風格：AI Watch 新增「清透工作檯實戰風（AW-2）」與「暖米白雜誌榜單風（AW-3）」（`references/ai-watch-visual-styles.md`），與深色「立體科技 HUD（AW-1）」組成三風格矩陣；自然教室於 `references/science-storytelling-playbook.md` 擴充「迷思翻案檔案模式」與「純淨全幅紀錄片模式」。前一版 2.54.1（2026-12-16）清除配音結尾爆音（產生、檢查、混音三道關卡）；2.54.0 新增立體科技 HUD 動態影片；2.53.0 納入科普高留存敘事與視覺製作手冊（S1–S4 與 T1–T4）。每次製片依 [跨頻道驗證](references/verify-video.md) 自動調用 Verify Content，沿用既有固定設定、審片與發布權限。
 
 > 以案例式、生活化和可跟做的教學結構，規劃與製作「黑熊老師的自然教室」或「AI 觀測站（AI Watch）」影片。使用獨立的頻道設定檔管理受眾、選題、查證、語氣與品牌影音。
 > A channel-aware YouTube production skill for Black Bear Teacher's Nature Classroom and AI Watch.
 
-**Version:** 2.58.2（2026-12-18）
+**Version:** 2.59.0（2026-12-19）
+
+## 2.59.0：證據前置與爆款科普手法
+
+- **拆解紀錄**：[references/seven-video-viral-science-analysis.md](references/seven-video-viral-science-analysis.md) 七支高流量科普片的數據與畫面觀察。
+- **敘事與視覺**：[references/science-storytelling-playbook.md](references/science-storytelling-playbook.md) 第八節——S5 任務倒數驚險型、證據角標系統、資料地圖冷開場、一手證據直出。
+- **短版長片**：[references/longform-beat-sheet.md](references/longform-beat-sheet.md) 加 10–12 分鐘節拍（實驗用，要用本頻道數據驗證）。
+- **標題**：[references/seo.md](references/seo.md) 加三種科普標題句型；英文配音音軌列為待評估。
+- **元件規格**：[motion-explainer-workflow/references/data-map-and-evidence-hud.md](motion-explainer-workflow/references/data-map-and-evidence-hud.md)（元件待建）。
 
 ## 2.58.0：立體玩具角色素材庫
 
@@ -543,6 +551,8 @@ git clone https://github.com/prayer168/multichannel-video-workflow.git ~/.claude
 
 | 版本 | 日期 | 重點 |
 |------|------|------|
+| 2.59.0 | 2026-12-19 | 七支高流量科普片拆解；S5 任務倒數驚險型、證據角標、資料地圖冷開場、一手證據直出、10–12 分鐘短版、科普標題句型 |
+| 2.58.2 | 2026-12-18 | 主影片縮圖三方案與標題互補規則 |
 | 2.58.1 | 2026-12-17 | 小熊掌列為兩頻道共用素材；AI Watch 立體玩具故事風右下角改放小熊掌 |
 | 2.58.0 | 2026-12-17 | 立體玩具角色素材庫；旁白贅字檢查 |
 | 2.57.1 | 2026-12-17 | 立體玩具風直式 Shorts；上架後換片實務 |

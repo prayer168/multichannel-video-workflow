@@ -1,13 +1,15 @@
 ---
 name: motion-explainer-workflow
 metadata:
-  version: 0.10.0
+  version: 0.11.0
 description: 旁白定稿後，把「黑熊老師的自然教室」或「AI 觀測站」影片做成動態圖文（紙張畫布加虛擬攝影機、卡片與標註動效、資訊圖表、逐格揭示）的技能：定調風格卡與鎖定清單、委派任務卡、真實素材比例、靜幀條審片與第三方看片，並以 Remotion 或 HyperFrames 渲染。使用者要求動態圖文、程式動畫解說片、Remotion／HyperFrames／Motion Showreel 畫面、風格卡、靜幀條、三停點（需求確認→風格幀→匯出前）、工作區預覽、成片硬指標驗收或實證比例檢查時使用。選題、腳本、配音、品牌與上架仍由 multichannel-video-workflow 負責；實拍素材剪輯由 video-editing-workflow 負責。
 ---
 
 # 動態圖文剪輯工作流（motion-explainer-workflow）
 
-版本 0.10.0（2026-11-16）。**旁白逐字時間與同步元件**：主技能 `scripts/build/narration_word_timing.py` 產生 `words.json`，`template/narration-sync-components/` 提供以關鍵詞落點驅動的 SVG 元件與試片；畫面程式只寫句 ID＋旁白原詞（`S03@詞`），不寫秒數。詳見 `references/narration-sync-components.md`。
+版本 0.11.0（2026-12-19）。**資料地圖冷開場與證據角標**：新增 `references/data-map-and-evidence-hud.md`，規範 EvidenceHUD、DataMapOpener、SourcePen 三個元件（規格完成，元件與樣片待建）。
+
+0.10.0（2026-11-16）。**旁白逐字時間與同步元件**：主技能 `scripts/build/narration_word_timing.py` 產生 `words.json`，`template/narration-sync-components/` 提供以關鍵詞落點驅動的 SVG 元件與試片；畫面程式只寫句 ID＋旁白原詞（`S03@詞`），不寫秒數。詳見 `references/narration-sync-components.md`。
 
 0.9.0（2026-11-10）：**整合音樂 MV 與藝術動畫工具**：本機安裝並釘選 mv-director（`79af43a`，音樂 MV：分軌、測拍、逐字對齊、卡點表、`check.py` 成片量測）、huashu-art-motion（`8a0d7d7`，9 種解說語法片段與 `film_gate.py` 反 PPT 門禁）、lemo-opuscar（`143f387`，66 種風格只讀選中的 `STYLE.md`）；都不裝成 skill／plugin，只叫用腳本。新增 `scripts/install_mv_tools.ps1`（共用 Python 3.12 venv；torch／demucs／對齊模型選用）、preflight 選用檢查。兩個 repo 的中文字型都是簡體子集，繁體要先補字。Windows 本機試跑：安裝、doctor、白板片段渲染與 film_gate 通過；完整 MV 待有授權歌曲。詳見 `references/music-mv-tools-integration.md`。
 
@@ -32,6 +34,7 @@ description: 旁白定稿後，把「黑熊老師的自然教室」或「AI 觀�
 - `references/awesome-ai-motion-integration.md`：雙 repo 的本機安裝位置、作品檢索、動效卡／配方查找、短片試作與授權邊界
 - `references/code-motion-prompt-workflow.md`：AI 程式動態圖形與 HTML 動態簡報的提示詞、原型、迭代、配方驗證及 renderer 交接
 - `references/narration-sync-components.md`：旁白逐字時間（`words.json`）、落點寫法、同步元件庫與配音內容核對
+- `references/data-map-and-evidence-hud.md`：**資料地圖冷開場、證據角標 HUD、一手證據直出筆圈**（0.11.0）——三個元件的屬性、外觀、資料授權要求、驗收與試作順序；自然教室科普片要用真實證據開場或標示素材來源時讀取
 - `references/music-mv-tools-integration.md`、`scripts/install_mv_tools.ps1`：mv-director／huashu-art-motion／lemo-opuscar 的角色、安裝、繁體字型、音樂授權、品牌接合、`film_gate.py` 門禁與試跑紀錄
 - `scripts/install_motion_reference_repos.ps1`：Windows 淺層 clone 安裝腳本；預設放在 `AI-Video-Tools\motion-explainer\ecosystem\awesome-ai-motion\`，保留既有 checkout，不覆寫非 Git 資料夾
 
@@ -144,6 +147,7 @@ Remotion 與 HyperFrames 已安裝在使用者的 Windows 電腦（`%USERPROFILE
 | `template/remotion/`、`template/hyperframes/`、`scripts/evidence_check.py` | 第 5 步待建 |
 | `references/motion-showreel-integration.md`、`scripts/install_motion_showreel.ps1`、`scripts/showreel_to_bear.py`、`template/showreel-whiteboard-pilot/`、preflight 的 Motion Showreel 檢查 | 第 8 步完成（2026-11-04；雲端試跑通過，Windows 本機待實測）。上游 `render.mjs --sheet`／`inspect.mjs sheet / strip / phone` 可取代第 3 步待建的 `still_strip.py`、`contact_sheet.py` |
 | `references/music-mv-tools-integration.md`、`scripts/install_mv_tools.ps1`、preflight 的 MV 工具檢查 | 第 9 步完成（2026-11-10；Windows 本機安裝、doctor、huashu 白板片段＋film_gate 通過；完整 MV、對齊模型、繁體補字待實測） |
+| `references/data-map-and-evidence-hud.md`（EvidenceHUD、DataMapOpener、SourcePen 規格） | 第 10 步：規格完成（2026-12-19）；元件與樣片待建 |
 
 ## 參考來源
 
