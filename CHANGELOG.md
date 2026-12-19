@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.59.1 — 2026-12-19
+
+依使用者核可，把三個元件收進動態圖文子技能（0.11.1）：
+- 新增 `motion-explainer-workflow/template/science-components/evidence-kit/`：`components.mjs`（EvidenceHUD、資料卡、小熊掌、手繪筆圈）、`render.mjs`（逐格送 ffmpeg、`--stills` 靜幀）、三支樣片程式、README 與樣片授權紀錄。
+- `motion-explainer-workflow/references/data-map-and-evidence-hud.md`：狀態改為已實測，補試作紀錄與實作重點；`gap`／`section` 版型待做。
+
 ## 2.59.0 — 2026-12-19
 
 依使用者指示，拆解七支高流量科普片並把可轉用的手法寫進技能：

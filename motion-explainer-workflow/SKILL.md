@@ -1,13 +1,15 @@
 ---
 name: motion-explainer-workflow
 metadata:
-  version: 0.11.0
+  version: 0.11.1
 description: 旁白定稿後，把「黑熊老師的自然教室」或「AI 觀測站」影片做成動態圖文（紙張畫布加虛擬攝影機、卡片與標註動效、資訊圖表、逐格揭示）的技能：定調風格卡與鎖定清單、委派任務卡、真實素材比例、靜幀條審片與第三方看片，並以 Remotion 或 HyperFrames 渲染。使用者要求動態圖文、程式動畫解說片、Remotion／HyperFrames／Motion Showreel 畫面、風格卡、靜幀條、三停點（需求確認→風格幀→匯出前）、工作區預覽、成片硬指標驗收或實證比例檢查時使用。選題、腳本、配音、品牌與上架仍由 multichannel-video-workflow 負責；實拍素材剪輯由 video-editing-workflow 負責。
 ---
 
 # 動態圖文剪輯工作流（motion-explainer-workflow）
 
-版本 0.11.0（2026-12-19）。**資料地圖冷開場與證據角標**：新增 `references/data-map-and-evidence-hud.md`，規範 EvidenceHUD、DataMapOpener、SourcePen 三個元件（規格完成，元件與樣片待建）。
+版本 0.11.1（2026-12-19）。**三個元件實作並核可**：`template/science-components/evidence-kit/`（EvidenceHUD、DataMapOpener overlay、SourcePen 與三支樣片程式），使用者看過樣片核可。
+
+0.11.0（2026-12-19）。**資料地圖冷開場與證據角標**：新增 `references/data-map-and-evidence-hud.md`，規範 EvidenceHUD、DataMapOpener、SourcePen 三個元件（規格完成，元件與樣片待建）。
 
 0.10.0（2026-11-16）。**旁白逐字時間與同步元件**：主技能 `scripts/build/narration_word_timing.py` 產生 `words.json`，`template/narration-sync-components/` 提供以關鍵詞落點驅動的 SVG 元件與試片；畫面程式只寫句 ID＋旁白原詞（`S03@詞`），不寫秒數。詳見 `references/narration-sync-components.md`。
 
@@ -147,7 +149,7 @@ Remotion 與 HyperFrames 已安裝在使用者的 Windows 電腦（`%USERPROFILE
 | `template/remotion/`、`template/hyperframes/`、`scripts/evidence_check.py` | 第 5 步待建 |
 | `references/motion-showreel-integration.md`、`scripts/install_motion_showreel.ps1`、`scripts/showreel_to_bear.py`、`template/showreel-whiteboard-pilot/`、preflight 的 Motion Showreel 檢查 | 第 8 步完成（2026-11-04；雲端試跑通過，Windows 本機待實測）。上游 `render.mjs --sheet`／`inspect.mjs sheet / strip / phone` 可取代第 3 步待建的 `still_strip.py`、`contact_sheet.py` |
 | `references/music-mv-tools-integration.md`、`scripts/install_mv_tools.ps1`、preflight 的 MV 工具檢查 | 第 9 步完成（2026-11-10；Windows 本機安裝、doctor、huashu 白板片段＋film_gate 通過；完整 MV、對齊模型、繁體補字待實測） |
-| `references/data-map-and-evidence-hud.md`（EvidenceHUD、DataMapOpener、SourcePen 規格） | 第 10 步：規格完成（2026-12-19）；元件與樣片待建 |
+| `references/data-map-and-evidence-hud.md`（EvidenceHUD、DataMapOpener、SourcePen 規格） | 第 10 步完成（2026-12-19）：規格＋`template/science-components/evidence-kit/` 元件與三支樣片，使用者核可；資料地圖 `gap`／`section` 版型待做 |
 
 ## 參考來源
 

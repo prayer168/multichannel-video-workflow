@@ -1,6 +1,6 @@
-# 資料地圖冷開場與證據角標 HUD（元件規格，0.11.0）
+# 資料地圖冷開場與證據角標 HUD（元件規格 0.11.0；0.11.1 已實測）
 
-依據：主技能 `../references/seven-video-viral-science-analysis.md`（2026-12-19 七支高流量科普片拆解）與 `../references/science-storytelling-playbook.md` 第八節。本檔只定**元件規格與驗收**；正式元件程式放在 `template/science-components/` 底下，第一支試作片完成後才標「已實測」。目前狀態：**規格完成，元件待建**。
+依據：主技能 `../references/seven-video-viral-science-analysis.md`（2026-12-19 七支高流量科普片拆解）與 `../references/science-storytelling-playbook.md` 第八節。本檔定**元件規格與驗收**；元件程式在 `template/science-components/evidence-kit/`（`components.mjs`、`render.mjs`、三支樣片程式）。目前狀態：**已實測**——2026-12-19 三段樣片（證據角標、資料地圖 overlay、筆圈）經使用者看過核可。`gap` 與 `section` 兩種資料地圖版型尚未做樣片。
 
 共通原則：
 - 底圖、照片、資料一律依 `../references/real-base-motion-layers.md`：真實或可商用素材當底，程式只畫動態層；每筆寫進 `assets/licensed/sources.json`。
@@ -47,7 +47,14 @@
 - 一鏡一個重點，畫完停 ≥ 2.5 秒；必要時鏡頭推近到被圈的數字。
 - 非開放授權的期刊頁不截圖，改用同資料自繪圖並在角標寫出處。
 
-## 四、試作順序（第 3 階段）
+## 四、試作紀錄（第 3 階段）
+
+2026-12-19 完成並經使用者核可：EvidenceHUD（NASA/SDO 近日點 → 遠日點，10 秒）、DataMapOpener `overlay`（真實大小臺灣飛到澳洲，8 秒）、SourcePen（中央氣象署氣候月平均，8 秒）。成品與授權紀錄在使用者雲端硬碟 `黑熊老師的自然教室\元件樣片_20261219\`。實作重點：
+- 兩張比例尺未確認的照片並排時，兩鏡用同一個畫面直徑，大小差異只用「計算」卡呈現。
+- overlay 搬移時每一格都在當下位置重新做等面積投影，大小永遠是真實比例；面積由輪廓在球面上計算並在角標註明。
+- 截圖若有滑鼠游標，只補背景顏色、不動資料，修改寫進 `sources.json`。
+
+原試作順序（保留）：
 
 1. 在 `template/science-components/` 實作 EvidenceHUD → 用一段 NASA 公有領域影像做 10 秒樣片。
 2. 實作 DataMapOpener 的 `overlay` 與 `section`（自然教室最常用）→ 各做 5 秒樣片。
